@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "dataset_id": "wt-transitions-camera-20261128-v1",
+  "title": "World Tracing · 转场与新相机",
+  "subtitle": "检查完整变化链路，并与模型原片对照。每页两个片段。",
+  "film": {
+    "id": "workflow-new-camera-violet-camel",
+    "title": "转场、运镜与角色编辑 · 修改预览",
+    "description": "24秒修改预览：人物选择、动态点云、原/新相机对照、新深度、Violet生成，再接Camel。人物与相机同时运动。低位角度跟随、手部与点云边缘仍有问题；这不是最终宣传片。1080p为剪辑画布，Violet模型原片为704×1248。",
+    "video": "https://haoz19.github.io/world-tracing-internal-tests/review-media/transitions-camera-20261128/204e664b0c4bb23290c47a17b7c9cbfd789ff4537d698620868867ab6988d3f9.mp4",
+    "video_sha256": "204e664b0c4bb23290c47a17b7c9cbfd789ff4537d698620868867ab6988d3f9",
+    "poster": "media/9bde50216317032a6e38fa00ddce143d2b68bc988e9cbfa45ba47045fbb41d9b.jpg",
+    "poster_sha256": "9bde50216317032a6e38fa00ddce143d2b68bc988e9cbfa45ba47045fbb41d9b",
+    "poster_frame": 344,
+    "bytes": 31059947,
+    "width": 1920,
+    "height": 1080,
+    "frames": 577,
+    "fps": 24.0,
+    "duration_seconds": 24.041666666666668,
+    "review_ready": true,
+    "production_quality_approved": false,
+    "chapters": [
+      [
+        0,
+        "输入视频"
+      ],
+      [
+        96,
+        "选择与点云"
+      ],
+      [
+        169,
+        "新相机对照"
+      ],
+      [
+        242,
+        "新深度"
+      ],
+      [
+        315,
+        "Violet生成"
+      ],
+      [
+        388,
+        "Camel输入"
+      ],
+      [
+        435,
+        "Camel点云与深度"
+      ],
+      [
+        482,
+        "Camel新外观"
+      ],
+      [
+        529,
+        "World Tracing"
+      ]
+    ]
+  },
+  "shots": [
+    {
+      "id": "source-mask-points",
+      "title": "原视频 → 选择人物 → 点云",
+      "description": "保留舞蹈时间连续推进，加入真实分割轮廓、背景淡出和点云展开。显示用的发光效果不会修改送给模型的深度。",
+      "video": "https://haoz19.github.io/world-tracing-internal-tests/review-media/transitions-camera-20261128/b0abb57f86beceb852a3b5f5c55807f5c5179b41bc157e032242072c22807cb8.mp4",
+      "video_sha256": "b0abb57f86beceb852a3b5f5c55807f5c5179b41bc157e032242072c22807cb8",
+      "poster": "media/9c5abe7ecdb71195c9dc85c11af849c2ff89c45f7ca10e02c5ac744ea541dfdf.jpg",
+      "poster_sha256": "9c5abe7ecdb71195c9dc85c11af849c2ff89c45f7ca10e02c5ac744ea541dfdf",
+      "poster_frame": 55,
+      "bytes": 5444551,
+      "width": 1920,
+      "height": 1080,
+      "frames": 73,
+      "fps": 24.0,
+      "duration_seconds": 3.0416666666666665,
+      "review_ready": true,
+      "production_quality_approved": false,
+      "chapters": []
+    },
+    {
+      "id": "camera-source-new-ab",
+      "title": "原相机 / 新相机 · 同一动作时刻",
+      "description": "左侧原相机下的点云，右侧新相机下的点云：低位侧移、升高与回拉；小窗显示真实3D轨迹。参考了所给视频的加速与停留节奏，没有从参考视频反求精确相机。",
+      "video": "https://haoz19.github.io/world-tracing-internal-tests/review-media/transitions-camera-20261128/f9b58193481b2a237245a28b3d70180625b2b3032d04cd3e7a4a38e39ae424c8.mp4",
+      "video_sha256": "f9b58193481b2a237245a28b3d70180625b2b3032d04cd3e7a4a38e39ae424c8",
+      "poster": "media/85fd0d576de3f623398397c61792190cf131b1462a9bdf73e4ea33aadc9a1d6b.jpg",
+      "poster_sha256": "85fd0d576de3f623398397c61792190cf131b1462a9bdf73e4ea33aadc9a1d6b",
+      "poster_frame": 29,
+      "bytes": 3886640,
+      "width": 1920,
+      "height": 1080,
+      "frames": 73,
+      "fps": 24.0,
+      "duration_seconds": 3.0416666666666665,
+      "review_ready": true,
+      "production_quality_approved": false,
+      "chapters": []
+    },
+    {
+      "id": "violet-new-depth",
+      "title": "Violet · 采用新深度生成",
+      "description": "确实使用本轮新相机渲染的深度与Violet首帧。后段侧面与俯视可见；早段低位侧角跟随不足，约1.4–1.7秒有指尖出画和手部拖影。此处为完整模型原片。",
+      "video": "https://haoz19.github.io/world-tracing-internal-tests/review-media/transitions-camera-20261128/4aa04cffb4c8b55cf86f0035b7fd96b307eaa03e0e8a1021d574f8a23e6096d3.mp4",
+      "video_sha256": "4aa04cffb4c8b55cf86f0035b7fd96b307eaa03e0e8a1021d574f8a23e6096d3",
+      "poster": "media/85a81bbb00a1fdc5760ae0d561d9c44910c2783a616236c5ba6cbe5eb8b0fda5.jpg",
+      "poster_sha256": "85a81bbb00a1fdc5760ae0d561d9c44910c2783a616236c5ba6cbe5eb8b0fda5",
+      "poster_frame": 52,
+      "bytes": 1575437,
+      "width": 704,
+      "height": 1248,
+      "frames": 73,
+      "fps": 24.0,
+      "duration_seconds": 3.0416666666666665,
+      "review_ready": true,
+      "production_quality_approved": false,
+      "chapters": []
+    },
+    {
+      "id": "camel-workflow",
+      "title": "Camel · 从动态3D到新外观",
+      "description": "DAVIS原片及其自带分割 → 动态点云/深度 → 新骆驼外观。生成阶段未用原片RGB，背景和外观重新生成，动作与角度近似跟随。排除了条件不再变化的尾帧。",
+      "video": "https://haoz19.github.io/world-tracing-internal-tests/review-media/transitions-camera-20261128/09ebf44e51c47176dda8c1e163692be9c36c39c3fb4318a48105eaad3888ae60.mp4",
+      "video_sha256": "09ebf44e51c47176dda8c1e163692be9c36c39c3fb4318a48105eaad3888ae60",
+      "poster": "media/0fbd8cd9f5dbd5fce455f52f8b4a2665ea11ac540ab2580700dc00a610f02508.jpg",
+      "poster_sha256": "0fbd8cd9f5dbd5fce455f52f8b4a2665ea11ac540ab2580700dc00a610f02508",
+      "poster_frame": 120,
+      "bytes": 9823617,
+      "width": 1920,
+      "height": 1080,
+      "frames": 141,
+      "fps": 24.0,
+      "duration_seconds": 5.875,
+      "review_ready": true,
+      "production_quality_approved": false,
+      "chapters": []
+    },
+    {
+      "id": "violet-previous",
+      "title": "Violet · 保留上一版对照",
+      "description": "之前认可的动漫版本，文件保持原样。它使用另一条相机轨迹和不同的参考帧方式，不能视为只改控制强度的对照。",
+      "video": "https://haoz19.github.io/world-tracing-internal-tests/review-media/transitions-camera-20261128/1a870c9cd9ea5eff3e3ada6e10b282f4fcd4d776565710a55662fd934ab691c9.mp4",
+      "video_sha256": "1a870c9cd9ea5eff3e3ada6e10b282f4fcd4d776565710a55662fd934ab691c9",
+      "poster": "media/12dff67b6099a6fa45141fc62300edbaf9c982bcfddceaba1cd749765f7be68a.jpg",
+      "poster_sha256": "12dff67b6099a6fa45141fc62300edbaf9c982bcfddceaba1cd749765f7be68a",
+      "poster_frame": 38,
+      "bytes": 1674202,
+      "width": 704,
+      "height": 1248,
+      "frames": 73,
+      "fps": 24.0,
+      "duration_seconds": 3.0416666666666665,
+      "review_ready": true,
+      "production_quality_approved": false,
+      "chapters": []
+    },
+    {
+      "id": "original-control10",
+      "title": "写实人物 · 控制强度1.0（未选入主片）",
+      "description": "首帧与深度联合条件的实验结果。脸和服装较连贯，但约1.5秒手臂塌缩，低位侧角未充分跟随；保留作控制强度实验基线。",
+      "video": "https://haoz19.github.io/world-tracing-internal-tests/review-media/transitions-camera-20261128/4aa34142bf68d36309a947747d1f553baf3667cc4f8f46ac899cf5c007d2061d.mp4",
+      "video_sha256": "4aa34142bf68d36309a947747d1f553baf3667cc4f8f46ac899cf5c007d2061d",
+      "poster": "media/22f1a86bc9c1c8a0aaae2cb01ddb8df7685990d71c9e342af1ec2d7cd765d4c5.jpg",
+      "poster_sha256": "22f1a86bc9c1c8a0aaae2cb01ddb8df7685990d71c9e342af1ec2d7cd765d4c5",
+      "poster_frame": 39,
+      "bytes": 2097197,
+      "width": 704,
+      "height": 1248,
+      "frames": 73,
+      "fps": 24.0,
+      "duration_seconds": 3.0416666666666665,
+      "review_ready": true,
+      "production_quality_approved": false,
+      "chapters": []
+    },
+    {
+      "id": "original-control15",
+      "title": "写实人物 · 控制强度1.5（未选入主片）",
+      "description": "只提高深度控制强度；首帧、提示词、深度和初始噪声均核验相同。部分手位置更接近条件，但前臂吞并仍在，脸部重影与条纹比1.0更明显。原片完整保留用于诊断。",
+      "video": "https://haoz19.github.io/world-tracing-internal-tests/review-media/transitions-camera-20261128/2703c2a935aedd6c3a091f4c01c6a3b2d73c7bc4844194c1ffd7b1ed475aafc5.mp4",
+      "video_sha256": "2703c2a935aedd6c3a091f4c01c6a3b2d73c7bc4844194c1ffd7b1ed475aafc5",
+      "poster": "media/9654a48d3eb4a186c24f0a23f3040df52ed39e60e6b88b8f4ea49d708411cca2.jpg",
+      "poster_sha256": "9654a48d3eb4a186c24f0a23f3040df52ed39e60e6b88b8f4ea49d708411cca2",
+      "poster_frame": 39,
+      "bytes": 2269511,
+      "width": 704,
+      "height": 1248,
+      "frames": 73,
+      "fps": 24.0,
+      "duration_seconds": 3.0416666666666665,
+      "review_ready": true,
+      "production_quality_approved": false,
+      "chapters": []
+    },
+    {
+      "id": "original-control20",
+      "title": "写实人物 · 控制强度2.0（未选入主片）",
+      "description": "同一组输入，仅把深度控制强度提高到2.0。前臂问题没有解决，脸和身体出现更强的重影、线条伪影；这是失败对照，不能用于成片。",
+      "video": "https://haoz19.github.io/world-tracing-internal-tests/review-media/transitions-camera-20261128/9f5d169434a92b1b5604973c7ca2516a16c25b6aeb2128a0b36942f39b6d4c34.mp4",
+      "video_sha256": "9f5d169434a92b1b5604973c7ca2516a16c25b6aeb2128a0b36942f39b6d4c34",
+      "poster": "media/81efbf146ba18eb23cb4caec72b0897d87eca1db3d8ec83a4f14d8eec36a45ed.jpg",
+      "poster_sha256": "81efbf146ba18eb23cb4caec72b0897d87eca1db3d8ec83a4f14d8eec36a45ed",
+      "poster_frame": 39,
+      "bytes": 2412687,
+      "width": 704,
+      "height": 1248,
+      "frames": 73,
+      "fps": 24.0,
+      "duration_seconds": 3.0416666666666665,
+      "review_ready": true,
+      "production_quality_approved": false,
+      "chapters": []
+    }
+  ]
+}
