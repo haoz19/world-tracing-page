@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="同图的条件对照；配对实验固定噪声，检查面部质量在哪一步下降。">
+  <title>H3 · 视频质量排查 — World Tracing</title>
+  <link rel="stylesheet" href="styles.css?v=7004d86016c743a7">
+  <script src="site.js?v=7e457b97780f982d" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="../../" aria-label="World Tracing 项目主页">World Tracing</a>
+    <a class="quiet-link" href="../multicase-camera-20261128/">上一版对照 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main" class="wrap">
+    <p id="page-status" class="page-status" role="status">正在读取短片信息…</p>
+    <div id="content" hidden>
+      <section class="hero" aria-labelledby="film-heading">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="accent-line" aria-hidden="true"></span> H3 · CONTROLLED COMPARISONS</p>
+          <h1 id="film-heading"></h1>
+          <p id="film-subtitle" class="lede"></p>
+          <p class="edition">RAW MODEL OUTPUTS · NO FACE RESTORATION</p>
+          <div id="film-download"></div>
+          <p id="film-description" class="film-description" hidden></p>
+          <a class="text-link" href="#shots-heading">查看本轮七条原生对照 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div id="film-player" class="hero-player"></div>
+      </section>
+      <section class="shots-section" aria-labelledby="shots-heading">
+        <div class="section-intro">
+          <div><p class="eyebrow">INFERENCE ABLATIONS</p><h2 id="shots-heading" tabindex="-1">逐项检查条件与面部质量。</h2></div>
+          <p>上方是既有输入、depth 和生成结果的同步证据。下方每页两条，本轮七条保留完整原生画面，静音审片；没有修脸、超分、补帧或挑选片段。无 depth 的结果只用于诊断画质，不代表 World Tracing 的动作或相机控制成功。</p>
+        </div>
+        <div id="shot-grid" class="shot-grid"></div>
+        <nav class="pagination" aria-label="镜头分页">
+          <button id="previous-page" class="page-button" type="button">← 上一页</button>
+          <span id="page-label" aria-live="polite"></span>
+          <button id="next-page" class="page-button" type="button">下一页 →</button>
+        </nav>
+      </section>
+      <section class="shots-section" aria-labelledby="evidence-heading"><p class="eyebrow">INPUT → CONDITION → OUTPUT</p><h2 id="evidence-heading">同一时刻的脸发生了什么？</h2><p>下面显示实际送入模型的参考图、depth 和原生输出。点击查看完整大小；放大只为检查，不做增强。</p><a href="evidence/original_anchor031_actual_chain.jpg"><img style="width:100%;height:auto" loading="lazy" src="evidence/original_anchor031_actual_chain.jpg" alt="第31帧：原始参考、实际输入、深度条件和原生输出对照"></a><p><a href="evidence/codec_probe.jpg">VAE 编解码检查</a> · <a href="findings.html">本轮结论与实验边界</a></p></section>
+      <section class="feedback-callout" aria-label="带走本轮反馈">
+        <div><p class="eyebrow">YOUR NOTES</p><h2>哪里喜欢，哪里还需要改。</h2><p>每支视频下都可以评分。反馈保存在当前浏览器，也可以用链接或 JSON 分享。</p></div>
+        <div class="feedback-actions">
+          <button id="share-feedback" class="outline-button" type="button">复制反馈链接</button>
+          <button id="export-feedback" class="outline-button" type="button">导出 JSON</button>
+          <label class="outline-button import-label" for="import-feedback">导入 JSON</label>
+          <input id="import-feedback" type="file" accept="application/json,.json" class="file-input">
+        </div>
+      </section>
+      <p id="feedback-status" class="feedback-status" role="status" aria-live="polite"></p>
+      <div id="share-result" hidden><label for="feedback-url">反馈分享链接</label><textarea id="feedback-url" readonly rows="3"></textarea></div>
+    </div>
+  </main>
+  <footer class="site-footer wrap"><span class="footer-mark">World Tracing</span><span>诊断结果 · 尚未作为正式 demo 通过</span></footer>
+  <noscript><p class="wrap">请启用 JavaScript 观看短片。<a href="manifest.json">查看媒体清单</a></p></noscript>
+</body>
+</html>

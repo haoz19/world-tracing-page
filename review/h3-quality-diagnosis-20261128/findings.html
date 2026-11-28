@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H3 质量排查 · 证据与边界</title><link rel="stylesheet" href="styles.css"><style>main{max-width:1000px;margin:auto;padding:44px 24px}h1{font-size:clamp(28px,5vw,44px)}h2{font-size:23px;margin-top:40px}p,li,td,th{line-height:1.8}table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #38404b}img{max-width:100%;height:auto}a{text-decoration:underline}.table-wrap{overflow-x:auto}.note{color:#b9c3cf}</style></head><body><main>
+<a href="./">← 返回七条原生视频对照</a>
+<h1>图片很清楚，为什么视频里的脸变差？</h1>
+<p>本轮以同一真人全身舞蹈案例排查，完成七条原生生成对照和一组 VAE 编解码检查。结果尚未达到正式 demo 的质量要求。每条视频均保留全部原生画面，未修脸、超分或补帧；播放器提供的是静音审片版本。</p>
+<h2>实际发现</h2>
+<p><strong>清晰参考图的细节，在当前稀疏 RGB 条件编码中已经有明显损失。</strong>我们将真正传入旧生成流程的 RGB latent 解码检查，第 31 帧的脸出现分块和细节丢失。把同一张图连续送入同一个 VAE，重建则保留了更多细节。标准首图接口的生成脸也更连贯，但仍然偏软。</p>
+<p>这支持优先改进身份参考接口。它不能证明 VAE 是唯一根因：VAE 检查是条件表示的重建诊断，生成器直接接收 latent 和可见性信息；连续图与稀疏图的时间布局也不同。</p>
+<p><strong>本例移除 depth 后，画质和动作遵从发生取舍。</strong>仅将原 depth latent 置零，保留 RGB 条件、提示词和初始噪声后，部分脸明显更稳；与此同时衣服的肩带、领口和图案变化，动作变成较简单的摆动。两条使用相同的稀疏 RGB 编码，因此编码损失也不足以单独解释全部差异。移除 depth 后运动变简单、脸略变大，都可能贡献画质改善，不能把改善全部归因于 depth 数值错误。</p>
+<p><strong>当前分辨率与全身构图限制了面部细节。</strong>本轮原生为 704 × 1248，24 fps；标准首图对照中，检测到的面部内部特征区域中位宽约 67–73 像素，并非整个头部宽度。放入 1080p 成片并不会恢复这些缺失细节。5.17 秒的结果后段脸变大，同时出现裁脚，不能将其视为同构图的质量提升。</p>
+<h2>七条生成对照</h2>
+<div class="table-wrap"><table><thead><tr><th>实验</th><th>改变了什么</th><th>实际观察</th></tr></thead><tbody>
+<tr><td>A · 原配置</td><td>原 depth + 稀疏 RGB 条件，73 帧</td><td>原生输出与旧结果逐像素完全相同，复现了问题；中段脸软化。</td></tr>
+<tr><td>B · 移除 depth</td><td>只将 depth 的 96 列 latent 置零</td><td>脸更稳，但服装、动作偏离；不能作为 WT 控制成功的结果。</td></tr>
+<tr><td>C · 固定 depth 映射</td><td>几何、相机、时钟不变；全片共用一组深度归一化边界</td><td>脸部改善局部且有限，中段仍偏软。保留了更多原动作阶段和后段高位视角，但肩带、图案与手臂细节仍漂移。</td></tr>
+<tr><td>D · 标准首图</td><td>首图进入视觉编码与固定图像参考；保留原提示词，无 depth</td><td>脸和服装更连贯，仍缺少细节；没有执行 WT 的动作与运镜。</td></tr>
+<tr><td>E · 清理提示词</td><td>与 D 相同，去掉不存在的三张参考图和 depth 指令</td><td>动作节奏变化，脸部真实感没有明显提升。</td></tr>
+<tr><td>F · 延长片段</td><td>与 E 同首图及提示词，124 帧，约 5.17 秒</td><td>没有明显质量跃升；后段推近、裁脚，部分手部模糊。</td></tr>
+<tr><td>G · 首图 + depth</td><td>标准首图流程接入原 WT depth；实验性接口组合</td><td>中段脸比旧流程更连贯，衣服图案较稳定，动作阶段明显比无 depth 的首图基线更接近 WT；但后段侧向、高位视角没有充分跟上，脸仍偏软，手部有拖影。</td></tr>
+</tbody></table></div>
+<p class="note">A/B/C 的初始视频及音频噪声逐位相同，D/E/G 的初始视频及音频噪声逐位相同。F 的长度改变，虽然 seed 一样，噪声张量并不相同。A 与 D 切换了参考接口和控制方式，不是单变量比较。G 并非官方原生联合接口，零前缀控制输入也不意味着控制网络对前缀的提示恒为零。D/G 使用了基础版与带控制分支的不同 Transformer 实现；没有另做无控制条件下的数值等价性证明。</p>
+<h2>VAE 检查怎么读</h2>
+<a href="evidence/codec_probe.jpg"><img src="evidence/codec_probe.jpg" alt="实际图片、首图空间编码直接解码、连续图片视频编码、实际稀疏RGB条件解码和生成结果"></a>
+<p>从左到右：A 是实际使用的清晰图片；B 是单张图片空间编码直接解码的诊断；C 是同一张图连续输入 22 帧后重建；D 是旧流程实际保存的 73 帧稀疏 RGB 条件 latent 重建；E 是实际生成结果。主对照时刻为第 31 帧，B 则按单帧解码布局固定显示第 3 帧。</p>
+<p><strong>B 不是标准首图接口的生成视频，不能用它判断该接口的生成质量。</strong>C 比 D 保留更多面部与衣物细节，是值得追踪的条件信息损失；PSNR 仅用于相同图像的重建检查，不是人物美观度或视频质量评分。</p>
+<p>B 使用单帧空间后验采样，C 使用连续静图的视频编码 mode；两者路径与时间上下文均不同，不能将 B/C 的差异解释为某个生成接口的优劣。</p>
+<h2>排除了什么，还有什么没证明</h2>
+<p>当前生产使用完整 BF16 Base、必要的 FP32 模块与匹配的 Union 2.0 权重。配置、权重加载、latent 排列、调度器以及输出帧数检查未发现能够解释本次问题的实现错误。当前缺陷并非网页压缩或 INT8/FP8 量化造成。</p>
+<p>原 depth 的逐帧逆深度归一化确实存在明显映射跳变；改为全片固定映射后，depth 条件中面部区域的数值对比度也下降。生成对照没有得到稳定而全面的修复。固定映射同时改变了时间连续性与局部对比度，无法由这一条结果分离两者影响，更不能断言归一化是唯一根因。</p>
+<p>此前已实际做过 RGB/latent/面部区域等 9 条 SDEdit 对照，但没有得到稳定的人脸改善，部分会磨平本来较好的脸。这一轮没有把“再做一次 SDEdit”当成已经验证有效的解决方案。</p>
+<p>官方 H3 完整服务流程还包含 Context-IR 和 2K Regenerate；开放的 Base 与本地 depth 控制流程不能代表该完整流程的最终上限。这两个阶段本轮没有运行。见 <a href="https://github.com/MiniMax-AI/MiniMax-H3">MiniMax H3 官方说明</a>与 <a href="https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union-2.0">Union 2.0 模型说明</a>。</p>
+<p>“清理提示词”只测试了删除冲突指令，没有测试官方推荐的完整结构化提示词。其效果仍未验证，不能由 D/E 断言提示词已经没有优化空间。</p>
+<p>本轮是单案例、单 seed 的机制检查，不能用于宣称某条路线普遍最好。尚未量化脸部身份相似度或相机轨迹误差；以上质量判断来自完整原生帧、面部与全身接触表的人工检查。</p>
+<h2>下一步应改哪里</h2>
+<p>优先沿“首图参考保留外观 + WT depth 提供动作和相机”的方向继续验证。G 已给出部分改善的实证，但必须先补齐后段相机遵从与手臂质量，再扩到多个角色和 seed。下一轮应单独测试身体与脸部的几何约束强度、控制随时间的变化，以及官方结构化提示词；这些尚未验证有效。基础生成通过后再做更高原生分辨率和参考感知精修，避免用放大或二次重绘掩盖输入问题。</p>
+<p>之前获认可的第二个动漫角色原结果保留，不用这轮实验覆盖。最终 demo 仍需同时满足外观、动作和新相机轨迹的要求；单独“脸更好”的自由生成不应充当 WT 效果展示。</p>
+</main></body></html>
