@@ -197,8 +197,8 @@
   "built_utc": "2026-11-28T13:58:57.940265+00:00",
   "public_file_sha256": {
     "fonts/5f14f504f9480a1b781226612775741e4a30e7c93d271243d9ed8511915ae314.ttf": "5f14f504f9480a1b781226612775741e4a30e7c93d271243d9ed8511915ae314",
-    "index.html": "255627138552507d6da5190b775e8a43b292046eecdeba84997acf68a9085f37",
-    "manifest.json": "6cd33937273f41434f6e1981dd0ec0853132a10139663042618ccfea83175700",
+    "index.html": "35968cfabc700d1f331a19dbeac2807d56fa642db3ec322cb2240a86b4f9e1a1",
+    "manifest.json": "a4cbf2c6ac30b1ec379dad798ff888e5db317a829e73ac110c4df74c3eb8c5ce",
     "media/1804d1fe680b16859c361211df4696e1b36a4e0bc39a8b98a3bb1e9a96d3deb7.jpg": "1804d1fe680b16859c361211df4696e1b36a4e0bc39a8b98a3bb1e9a96d3deb7",
     "media/1b9015d389432509d9c439c08864037088989e3e617de927fbe92e190a279f68.jpg": "1b9015d389432509d9c439c08864037088989e3e617de927fbe92e190a279f68",
     "media/3f0b400c45b477177d889803acf3cf62c9f3b65e468fb21de25a47b4f752ca46.jpg": "3f0b400c45b477177d889803acf3cf62c9f3b65e468fb21de25a47b4f752ca46",
@@ -215,7 +215,29 @@
     "media/e222c76a500c2bb9acdc107f74ca54319600b10d967fe3637d4dde3ba71067ea.jpg": "e222c76a500c2bb9acdc107f74ca54319600b10d967fe3637d4dde3ba71067ea",
     "media/eb0cd4e4ad308672c960dd63db85761d60e0d592f10f7d1a4f3eec1ebf289158.jpg": "eb0cd4e4ad308672c960dd63db85761d60e0d592f10f7d1a4f3eec1ebf289158",
     "media/f978ef8e408aefc4fc2aea1930b8978f47ba542135c6aaa1c3584541169af0d4.jpg": "f978ef8e408aefc4fc2aea1930b8978f47ba542135c6aaa1c3584541169af0d4",
-    "site.js": "f319a053dbc04284d223ebfe59c096cac2386070aa302504101847a66ff5d5d7",
-    "styles.css": "93ecd3dd29fa61429d9c510d9e96282988897d1ed5d945e303a6c481be3e65d6"
+    "site.js": "905364ff4363a70b0f75e354909c061753eb650be46ce0a20dc652456b252b28",
+    "styles.css": "7004d86016c743a7aade7e6b74dcbdf502d2798ea39d50165600cddea6e344e0"
+  },
+  "playback_compatibility": {
+    "content_changed": false,
+    "feedback_namespace_changed": false,
+    "original_urls_and_hashes_preserved": true,
+    "compatibility_films": 2,
+    "unchanged_case_mirrors": 14,
+    "landscape_master_unchanged_mirror": true,
+    "portrait_master_stays_on_release": true,
+    "film_online_dimensions": {
+      "landscape": [
+        1280,
+        720
+      ],
+      "portrait": [
+        720,
+        1280
+      ]
+    },
+    "same_frame_count_and_clock": true,
+    "fallback_deadline_seconds": 12,
+    "canonical_media_prefix": "https://haoz19.github.io/world-tracing-internal-tests/review-media/workflow-refined-20261128/"
   }
 }

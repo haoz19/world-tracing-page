@@ -2,6 +2,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const PAGE_SIZE = 2;
+  const LOAD_TIMEOUT_MS = 12000;
   const DATASET = 'wt-workflow-refined-20261128-v2';
   const STORE = `wt-release:${DATASET}:feedback:v1`;
   const RATINGS = [['good', '好'], ['okay', '一般'], ['bad', '不好']];
@@ -13,10 +14,18 @@
   const players = new Set();
   const mediaPath = /^media\/[a-f0-9]{64}\.(mp4|jpg|png|webp)$/;
   const releaseVideoPath = /^https:\/\/github\.com\/haoz19\/world-tracing-page\/releases\/download\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+\.mp4$/;
+  const playbackVideoPath = /^https:\/\/haoz19\.github\.io\/world-tracing-internal-tests\/review-media\/workflow-refined-20261128\/([a-f0-9]{64})\.mp4$/;
+  const SOUND_HINT = '浏览器已改为静音播放，点“开启声音”恢复声音。';
+  function boundPlaybackPath(url, hash) {
+    return typeof url === 'string' && typeof hash === 'string' &&
+      /^[a-f0-9]{64}$/.test(hash) && playbackVideoPath.exec(url)?.[1] === hash;
+  }
+  function playbackAsset(item) { return item.playback || item; }
   function boundVideoPath(item) {
     if (typeof item.video !== 'string' || typeof item.video_sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(item.video_sha256)) return false;
     return item.video === `media/${item.video_sha256}.mp4` ||
-      (releaseVideoPath.test(item.video) && item.video.split('/').pop().includes(item.video_sha256.slice(0, 16)));
+      (releaseVideoPath.test(item.video) && item.video.split('/').pop().includes(item.video_sha256.slice(0, 16))) ||
+      boundPlaybackPath(item.video, item.video_sha256);
   }
 
   function node(tag, className, text) {
@@ -154,15 +163,42 @@
   function refreshFeedback() {
     $('film-feedback').replaceChildren(makeFeedback(manifest.film, true)); renderShots();
   }
-  function assetLink(item, label, className) {
+  function assetLink(item, label, className, online = false) {
     const a = node('a', className, label);
-    a.href = item.video;
-    a.download = `World-Tracing-${item.id}.mp4`;
+    a.href = online ? playbackAsset(item).video : item.video;
+    a.download = `World-Tracing-${item.id}${online && playbackAsset(item).video_sha256 !== item.video_sha256 ? '-online' : ''}.mp4`;
     return a;
+  }
+  function clearLoadingTimer(player) {
+    if (player.loadingTimer !== null) clearTimeout(player.loadingTimer);
+    player.loadingTimer = null;
+  }
+  function currentPlay(player, operation) { return active === player && token === operation; }
+  function playbackProblem(player, message) {
+    clearLoadingTimer(player);
+    player.message.textContent = message;
+    player.recovery.hidden = false;
+  }
+  function watchLoading(player, operation) {
+    if (player.loadingTimer !== null) return;
+    player.loadingTimer = setTimeout(() => {
+      player.loadingTimer = null;
+      if (currentPlay(player, operation)) {
+        playbackProblem(player, '加载超过 12 秒。可以重试，或直接打开视频播放。');
+      }
+    }, LOAD_TIMEOUT_MS);
+  }
+  function playbackStarted(player) {
+    clearLoadingTimer(player);
+    player.recovery.hidden = true;
+    player.sound.hidden = !player.needsSound;
+    player.message.textContent = player.needsSound ? SOUND_HINT : '';
   }
   function release(player) {
     if (!player) return;
     if (active === player) { active = null; token += 1; }
+    clearLoadingTimer(player);
+    player.needsSound = false;
     player.video.pause();
     if (player.video.hasAttribute('src')) {
       player.video.removeAttribute('src');
@@ -173,6 +209,8 @@
     player.image.hidden = false;
     player.play.hidden = false;
     player.stop.hidden = true;
+    player.recovery.hidden = true;
+    player.sound.hidden = true;
     player.message.textContent = '';
   }
   function releaseAll() { for (const player of players) release(player); }
@@ -180,29 +218,44 @@
     if (active !== player) {
       releaseAll();
       active = player;
-      token += 1;
-      player.video.src = player.item.video;
+      player.video.muted = false;
+      player.video.src = playbackAsset(player.item).video;
       player.video.preload = 'auto';
     }
-    const operation = token;
+    const operation = ++token;
     player.video.hidden = false;
     player.video.controls = true;
     player.image.hidden = true;
     player.play.hidden = true;
     player.stop.hidden = false;
+    player.recovery.hidden = true;
     player.message.textContent = '正在加载…';
+    clearLoadingTimer(player);
+    watchLoading(player, operation);
     try {
-      await player.video.play();
-      if (operation !== token || active !== player) {
+      try {
+        // A user click first requests normal audible playback. Only the browser's
+        // autoplay-policy rejection enables the explicit muted fallback.
+        await player.video.play();
+      } catch (error) {
+        if (!currentPlay(player, operation)) return false;
+        if (error.name !== 'NotAllowedError') throw error;
+        player.needsSound = true;
+        player.video.muted = true;
+        player.sound.hidden = false;
+        player.message.textContent = SOUND_HINT;
+        await player.video.play();
+      }
+      if (!currentPlay(player, operation)) {
         // A delayed play promise must never reactivate a released card.
         if (active !== player) release(player);
         return false;
       }
-      player.message.textContent = '';
+      playbackStarted(player);
       return true;
     } catch (error) {
-      if (operation !== token || active !== player) return false;
-      player.message.textContent = '未能开始播放，请使用播放器按钮重试，或下载原文件。';
+      if (!currentPlay(player, operation)) return false;
+      playbackProblem(player, '未能开始播放。可以重试，或直接打开视频播放。');
       return false;
     }
   }
@@ -218,8 +271,10 @@
     if (isFilm) image.fetchPriority = 'high';
     image.width = item.width; image.height = item.height;
     const video = node('video', 'media-video');
+    video.dataset.testid = 'media-video';
     video.preload = 'none'; video.playsInline = true;
-    video.muted = !isFilm; video.hidden = true;
+    video.setAttribute('playsinline', ''); video.setAttribute('webkit-playsinline', '');
+    video.muted = false; video.hidden = true;
     video.setAttribute('aria-label', item.title);
     const play = node('button', 'play-overlay');
     play.type = 'button'; play.dataset.testid = 'play';
@@ -228,16 +283,47 @@
     play.append(icon, node('span', '', isFilm ? '播放完整评审版' : '播放案例'));
     shell.append(image, video, play);
     const toolbar = node('div', 'player-toolbar');
-    toolbar.append(node('span', '', `${duration(item.duration_seconds)} · ${item.width} × ${item.height}`));
+    const online = playbackAsset(item);
+    const resolution = node('span', '', `在线播放 · ${online.width} × ${online.height} · ${duration(online.duration_seconds)}`);
+    resolution.dataset.testid = 'online-resolution'; toolbar.append(resolution);
     const stop = node('button', 'release-button', '停止播放');
     stop.type = 'button'; stop.hidden = true; stop.dataset.testid = 'release';
     toolbar.append(stop);
     const message = node('p', 'player-message'); message.setAttribute('role', 'status');
-    container.append(shell, toolbar, message);
-    const player = {item, container, video, image, play, stop, message};
+    message.dataset.testid = 'player-status';
+    const recovery = node('div', 'playback-recovery'); recovery.hidden = true;
+    recovery.dataset.testid = 'playback-recovery';
+    const retry = node('button', 'playback-action', '重试播放'); retry.type = 'button';
+    retry.dataset.testid = 'retry-playback';
+    const direct = node('a', 'playback-action', '直接打开视频 ↗');
+    direct.dataset.testid = 'direct-video';
+    direct.href = online.video; direct.target = '_blank'; direct.rel = 'noopener';
+    recovery.append(retry, direct);
+    const sound = node('button', 'playback-action sound-button', '开启声音');
+    sound.dataset.testid = 'enable-sound';
+    sound.type = 'button'; sound.hidden = true;
+    container.append(shell, toolbar, message, sound, recovery);
+    const player = {item, container, video, image, play, stop, message, recovery, sound,
+      loadingTimer: null, needsSound: false};
     players.add(player);
     play.addEventListener('click', () => activate(player));
     stop.addEventListener('click', () => release(player));
+    retry.addEventListener('click', () => { release(player); activate(player); });
+    sound.addEventListener('click', async () => {
+      if (active !== player) return;
+      const operation = token;
+      video.muted = false;
+      try {
+        await video.play();
+        if (!currentPlay(player, operation)) return;
+        player.needsSound = false; playbackStarted(player);
+      } catch {
+        if (!currentPlay(player, operation)) return;
+        player.needsSound = true; video.muted = true;
+        sound.hidden = false; message.textContent = '请使用播放器的音量按钮开启声音，或直接打开视频。';
+        recovery.hidden = false;
+      }
+    });
     if (isFilm) {
       const chapters = item.chapters || [];
       const nav = node('nav', 'chapter-nav'); nav.setAttribute('aria-label', '视频章节');
@@ -266,12 +352,29 @@
     }
     video.addEventListener('play', () => {
       if (active !== player) release(player);
+      else watchLoading(player, token);
     });
     video.addEventListener('error', () => {
-      if (active === player) message.textContent = '视频加载失败，请重试或下载原文件。';
+      if (active === player) playbackProblem(player, '视频加载失败。可以重试，或直接打开视频播放。');
     });
     video.addEventListener('playing', () => {
-      if (active === player) message.textContent = '';
+      if (active === player) playbackStarted(player);
+    });
+    for (const event of ['waiting', 'stalled']) video.addEventListener(event, () => {
+      if (active === player && !video.paused && recovery.hidden) {
+        message.textContent = '正在缓冲…'; watchLoading(player, token);
+      }
+    });
+    video.addEventListener('pause', () => {
+      clearLoadingTimer(player);
+      if (active === player && recovery.hidden) message.textContent = player.needsSound ? SOUND_HINT : '';
+    });
+    video.addEventListener('ended', () => clearLoadingTimer(player));
+    video.addEventListener('volumechange', () => {
+      if (!video.muted && player.needsSound) {
+        player.needsSound = false; sound.hidden = true;
+        if (message.textContent === SOUND_HINT) message.textContent = '';
+      }
     });
     return player;
   }
@@ -289,7 +392,16 @@
       const heading = node('div', 'shot-heading');
       heading.append(node('h3', '', item.title), node('span', 'shot-index', String(start + offset + 1).padStart(2, '0')));
       article.append(heading, node('p', 'shot-description', item.description || ''));
-      article.append(assetLink(item, `下载这个镜头 · ${size(item.bytes)}`, 'shot-download'));
+      if (item.playback && item.playback.video_sha256 !== item.video_sha256) {
+        const downloads = node('div', 'shot-downloads');
+        downloads.append(
+          assetLink(item, `下载在线播放版 · ${item.playback.width} × ${item.playback.height} · ${size(item.playback.bytes)}`, 'shot-download', true),
+          assetLink(item, `下载高码率原版 · ${item.width} × ${item.height} · ${size(item.bytes)}`, 'shot-download')
+        );
+        article.append(downloads);
+      } else {
+        article.append(assetLink(item, `下载原片 · ${item.width} × ${item.height} · ${size(item.bytes)}`, 'shot-download', true));
+      }
       article.append(makeFeedback(item));
       grid.append(article);
     }
@@ -315,14 +427,27 @@
           !Number.isSafeInteger(item.bytes) || item.bytes < 1 || item.visual_approved !== true ||
           (item.description !== undefined && typeof item.description !== 'string')) throw Error('Invalid media item');
       if (item.chapters !== undefined && (!Array.isArray(item.chapters) || item.chapters.length > 24 || item.chapters.some((c, i) => !Array.isArray(c) || c.length !== 2 || !Number.isInteger(c[0]) || c[0] < 0 || c[0] >= item.frames || (i > 0 && c[0] <= item.chapters[i - 1][0]) || typeof c[1] !== 'string' || !c[1] || c[1].length > 60))) throw Error('Invalid chapters');
+      if (item.playback !== undefined) {
+        const p = item.playback;
+        if (!keysExactly(p, ['video', 'video_sha256', 'bytes', 'width', 'height', 'frames', 'fps', 'duration_seconds']) ||
+            !boundPlaybackPath(p.video, p.video_sha256) ||
+            !Number.isSafeInteger(p.bytes) || p.bytes < 1 ||
+            !Number.isInteger(p.width) || p.width < 1 || !Number.isInteger(p.height) || p.height < 1 ||
+            p.width * item.height !== p.height * item.width || p.frames !== item.frames || p.fps !== item.fps ||
+            (p.video_sha256 === item.video_sha256 && ['width', 'height', 'bytes'].some(key => p[key] !== item[key])) ||
+            !Number.isFinite(p.duration_seconds) || Math.abs(p.duration_seconds - item.duration_seconds) > .001) {
+          throw Error('Invalid playback asset');
+        }
+      }
       ids.add(item.id);
     }
     if (data.master !== undefined) {
       const m = data.master;
       if (!m || typeof m.url !== 'string' ||
-          !/^https:\/\/github\.com\/haoz19\/world-tracing-page\/releases\/download\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+\.mp4$/.test(m.url) ||
           typeof m.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(m.sha256) ||
-          !m.url.split('/').pop().includes(m.sha256.slice(0, 16)) ||
+          !((releaseVideoPath.test(m.url) && m.url.split('/').pop().includes(m.sha256.slice(0, 16))) ||
+            boundPlaybackPath(m.url, m.sha256)) ||
+          (m.mirror_url !== undefined && !boundPlaybackPath(m.mirror_url, m.sha256)) ||
           !Number.isSafeInteger(m.bytes) || m.bytes < 1 ||
           ['width', 'height', 'frames', 'fps'].some(key => m[key] !== data.film[key])) throw Error('Invalid master download');
     }
@@ -367,7 +492,7 @@
   window.addEventListener('hashchange', () => { if (manifest && importHash()) refreshFeedback(); });
   window.addEventListener('pagehide', releaseAll);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && active) active.video.pause();
+    if (document.hidden) releaseAll();
   });
   fetch('manifest.json', {cache: 'no-cache'})
     .then(response => { if (!response.ok) throw Error('Manifest unavailable'); return response.json(); })
@@ -385,14 +510,16 @@
       filmFeedback.append(makeFeedback(manifest.film, true)); $('film-player').append(filmFeedback);
       if (manifest.master) {
         const link = node('a', 'download-button', '下载高码率完整版 ↓');
-        link.href = manifest.master.url;
+        link.href = manifest.master.mirror_url || manifest.master.url;
+        link.download = 'World-Tracing-full-quality-master.mp4';
         link.rel = 'noopener';
         $('film-download').append(link, node('span', 'download-meta',
           `${manifest.master.width} × ${manifest.master.height} · ${size(manifest.master.bytes)} · H3 原生生成 704 × 1248`));
       }
+      const online = playbackAsset(manifest.film);
       $('film-download').append(
-        assetLink(manifest.film, '下载在线播放版 ↓', manifest.master ? 'outline-button' : 'download-button'),
-        node('span', 'download-meta', `${manifest.film.width} × ${manifest.film.height} · ${size(manifest.film.bytes)} · 完整评审剪辑`)
+        assetLink(manifest.film, '下载在线播放版 ↓', manifest.master ? 'outline-button' : 'download-button', true),
+        node('span', 'download-meta', `${online.width} × ${online.height} · ${size(online.bytes)} · 完整在线播放版`)
       );
       renderShots();
       $('page-status').hidden = true;

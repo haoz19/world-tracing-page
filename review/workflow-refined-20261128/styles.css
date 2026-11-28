@@ -39,3 +39,9 @@
 .hero--wide #film-description{grid-area:4/1/5/3;max-width:none;margin:4px 0;font-size:11px}
 .hero--wide .hero-copy>.text-link{grid-area:5/1;justify-self:start}
 @media(max-width:800px){.hero--wide .hero-copy{display:flex;flex-direction:column;gap:12px}.hero--wide .hero-copy>h1{font-size:28px}.hero--wide #film-download{display:flex;flex-wrap:wrap;gap:10px}.hero--wide #film-download .download-meta{display:none}.hero--wide #film-description{margin:0}.hero--wide .hero-copy>.text-link{align-self:flex-start}}
+
+.playback-recovery{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.playback-action{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid #69765a;border-radius:8px;background:#20251f;color:var(--ink);font:inherit;font-size:12px}
+.playback-action:hover{border-color:var(--accent)}.sound-button{margin:5px 0 10px;color:var(--accent)}
+.shot-downloads{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.player-toolbar>span{overflow-wrap:anywhere}.player-toolbar>.release-button{flex-shrink:0}
