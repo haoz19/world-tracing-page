@@ -6,7 +6,7 @@
   "film": {
     "id": "existing_condition_chain",
     "title": "既有结果 · 输入到输出的证据",
-    "description": "这段是既有结果的同步检查：输入参考、深度条件和生成视频。用于定位损失，未声称是改善后的新成片。",
+    "description": "这段同步对比实际使用的 depth 与 Original、Color、Violet 三种既有生成结果。用于定位损失，未声称是改善后的新成片。",
     "video": "https://haoz19.github.io/world-tracing-internal-tests/review-media/h3-quality-diagnosis-20261128/efbc8a402d8769e66c206b558a9ef1ac16fa17e04cdf4e7e9fa84c893b5ae53d.mp4",
     "video_sha256": "efbc8a402d8769e66c206b558a9ef1ac16fa17e04cdf4e7e9fa84c893b5ae53d",
     "poster": "media/5b7da7d9df518af1f6d8acb70e054e1108e000019204a83d4887eb69508fa80d.jpg",
