@@ -3,8 +3,373 @@
   "media_type": "generated_static_reference",
   "candidates": [
     {
+      "id": "blue_green_editorial_real_v6",
+      "case": "wardrobe_concept",
+      "case_label": "穿搭概念",
+      "title": "蓝绿短夹克",
+      "category": "real",
+      "category_label": "写实",
+      "preview_url": "fashion_media/5efb71bc2d4016c3ee30a5df4d7fba4208d65181493a00168a0e9f4abe844e66_preview.webp",
+      "original_url": "fashion_media/5efb71bc2d4016c3ee30a5df4d7fba4208d65181493a00168a0e9f4abe844e66.png",
+      "sha256": "5efb71bc2d4016c3ee30a5df4d7fba4208d65181493a00168a0e9f4abe844e66",
+      "width": 948,
+      "height": 1659,
+      "look_code": "NEW LOOK 01",
+      "is_new": true,
+      "outfit_types": [
+        "outdoor",
+        "dress"
+      ],
+      "outfit_labels": [
+        "户外",
+        "裙装"
+      ],
+      "reference_kind": "wardrobe_concept",
+      "pose_matched": false,
+      "pose_caption": "穿搭概念 · 姿态未匹配",
+      "intended_case_labels": [
+        "闪身步",
+        "浪子踢球",
+        "YooA",
+        "Nayeon"
+      ],
+      "fashion_mood": "balanced",
+      "fashion_mood_label": "日常时髦",
+      "media_type": "generated_static_reference",
+      "video_complete": false
+    },
+    {
+      "id": "yellow_blue_rain_real_v6",
+      "case": "wardrobe_concept",
+      "case_label": "穿搭概念",
+      "title": "柠檬黄与晴空蓝",
+      "category": "real",
+      "category_label": "写实",
+      "preview_url": "fashion_media/a0328581563a5b9184051273675dcd4914c18b77c5773697b9cf0264c040c98e_preview.webp",
+      "original_url": "fashion_media/a0328581563a5b9184051273675dcd4914c18b77c5773697b9cf0264c040c98e.png",
+      "sha256": "a0328581563a5b9184051273675dcd4914c18b77c5773697b9cf0264c040c98e",
+      "width": 948,
+      "height": 1659,
+      "look_code": "NEW LOOK 02",
+      "is_new": true,
+      "outfit_types": [
+        "outdoor",
+        "sport",
+        "trousers"
+      ],
+      "outfit_labels": [
+        "户外",
+        "运动",
+        "裤装"
+      ],
+      "reference_kind": "wardrobe_concept",
+      "pose_matched": false,
+      "pose_caption": "穿搭概念 · 姿态未匹配",
+      "intended_case_labels": [
+        "闪身步",
+        "浪子踢球",
+        "YooA",
+        "Nayeon"
+      ],
+      "fashion_mood": "balanced",
+      "fashion_mood_label": "日常时髦",
+      "media_type": "generated_static_reference",
+      "video_complete": false
+    },
+    {
+      "id": "cobalt_sport_cel_v6",
+      "case": "wardrobe_concept",
+      "case_label": "穿搭概念",
+      "title": "钴蓝运动混搭",
+      "category": "anime2d",
+      "category_label": "二次元 / 2D",
+      "preview_url": "fashion_media/f56ad4f1644f7b7283d926d8860b50b834a83241cb1276ef4aeab02dadb694be_preview.webp",
+      "original_url": "fashion_media/f56ad4f1644f7b7283d926d8860b50b834a83241cb1276ef4aeab02dadb694be.png",
+      "sha256": "f56ad4f1644f7b7283d926d8860b50b834a83241cb1276ef4aeab02dadb694be",
+      "width": 948,
+      "height": 1659,
+      "look_code": "NEW LOOK 03",
+      "is_new": true,
+      "outfit_types": [
+        "trousers",
+        "sport"
+      ],
+      "outfit_labels": [
+        "裤装",
+        "运动"
+      ],
+      "reference_kind": "wardrobe_concept",
+      "pose_matched": false,
+      "pose_caption": "穿搭概念 · 姿态未匹配",
+      "intended_case_labels": [
+        "闪身步",
+        "浪子踢球",
+        "YooA",
+        "Nayeon"
+      ],
+      "fashion_mood": "balanced",
+      "fashion_mood_label": "日常时髦",
+      "media_type": "generated_static_reference",
+      "video_complete": false
+    },
+    {
+      "id": "stripe_ruffle_cel_v6",
+      "case": "wardrobe_concept",
+      "case_label": "穿搭概念",
+      "title": "条纹与碎花层次",
+      "category": "anime2d",
+      "category_label": "二次元 / 2D",
+      "preview_url": "fashion_media/7a2bdbdcba6b9f68eea8e744df5d41b50fdb9378088c142a99ee9cc9d9cb7abd_preview.webp",
+      "original_url": "fashion_media/7a2bdbdcba6b9f68eea8e744df5d41b50fdb9378088c142a99ee9cc9d9cb7abd.png",
+      "sha256": "7a2bdbdcba6b9f68eea8e744df5d41b50fdb9378088c142a99ee9cc9d9cb7abd",
+      "width": 948,
+      "height": 1659,
+      "look_code": "NEW LOOK 04",
+      "is_new": true,
+      "outfit_types": [
+        "casual",
+        "dress",
+        "sport"
+      ],
+      "outfit_labels": [
+        "休闲",
+        "裙装",
+        "运动"
+      ],
+      "reference_kind": "wardrobe_concept",
+      "pose_matched": false,
+      "pose_caption": "穿搭概念 · 姿态未匹配",
+      "intended_case_labels": [
+        "闪身步",
+        "浪子踢球",
+        "YooA",
+        "Nayeon"
+      ],
+      "fashion_mood": "balanced",
+      "fashion_mood_label": "日常时髦",
+      "media_type": "generated_static_reference",
+      "video_complete": false
+    },
+    {
+      "id": "cropped_knit_denim_real_v6",
+      "case": "wardrobe_concept",
+      "case_label": "穿搭概念",
+      "title": "短毛衣与松弛牛仔",
+      "category": "real",
+      "category_label": "写实",
+      "preview_url": "fashion_media/b10381163aaa11e956a7520161abacc2d31567e9d7ec284bf5a196cd8fb0e350_preview.webp",
+      "original_url": "fashion_media/b10381163aaa11e956a7520161abacc2d31567e9d7ec284bf5a196cd8fb0e350.png",
+      "sha256": "b10381163aaa11e956a7520161abacc2d31567e9d7ec284bf5a196cd8fb0e350",
+      "width": 948,
+      "height": 1659,
+      "look_code": "NEW LOOK 05",
+      "is_new": true,
+      "outfit_types": [
+        "trousers",
+        "casual"
+      ],
+      "outfit_labels": [
+        "裤装",
+        "休闲"
+      ],
+      "reference_kind": "wardrobe_concept",
+      "pose_matched": false,
+      "pose_caption": "穿搭概念 · 姿态未匹配",
+      "intended_case_labels": [
+        "闪身步",
+        "浪子踢球",
+        "YooA",
+        "Nayeon"
+      ],
+      "fashion_mood": "covered",
+      "fashion_mood_label": "保守叠穿",
+      "media_type": "generated_static_reference",
+      "video_complete": false
+    },
+    {
+      "id": "ivory_cargo_editorial_real_v6",
+      "case": "wardrobe_concept",
+      "case_label": "穿搭概念",
+      "title": "白短上衣与工装中裤",
+      "category": "real",
+      "category_label": "写实",
+      "preview_url": "fashion_media/8935688b0fad548cd140d049c0a68e4d0a38a93e8ec92b8ad74895c03e4756de_preview.webp",
+      "original_url": "fashion_media/8935688b0fad548cd140d049c0a68e4d0a38a93e8ec92b8ad74895c03e4756de.png",
+      "sha256": "8935688b0fad548cd140d049c0a68e4d0a38a93e8ec92b8ad74895c03e4756de",
+      "width": 948,
+      "height": 1659,
+      "look_code": "NEW LOOK 06",
+      "is_new": true,
+      "outfit_types": [
+        "trousers",
+        "casual"
+      ],
+      "outfit_labels": [
+        "裤装",
+        "休闲"
+      ],
+      "reference_kind": "wardrobe_concept",
+      "pose_matched": false,
+      "pose_caption": "穿搭概念 · 姿态未匹配",
+      "intended_case_labels": [
+        "闪身步",
+        "浪子踢球",
+        "YooA",
+        "Nayeon"
+      ],
+      "fashion_mood": "balanced",
+      "fashion_mood_label": "日常时髦",
+      "media_type": "generated_static_reference",
+      "video_complete": false
+    },
+    {
+      "id": "aqua_stage_editorial_real_v6",
+      "case": "wardrobe_concept",
+      "case_label": "穿搭概念",
+      "title": "水蓝舞台",
+      "category": "real",
+      "category_label": "写实",
+      "preview_url": "fashion_media/421eed722f68be2aef832555826cc7fc55348cb2ebd8816a57d52b05cc64dfac_preview.webp",
+      "original_url": "fashion_media/421eed722f68be2aef832555826cc7fc55348cb2ebd8816a57d52b05cc64dfac.png",
+      "sha256": "421eed722f68be2aef832555826cc7fc55348cb2ebd8816a57d52b05cc64dfac",
+      "width": 948,
+      "height": 1659,
+      "look_code": "NEW LOOK 07",
+      "is_new": true,
+      "outfit_types": [
+        "stage",
+        "dress"
+      ],
+      "outfit_labels": [
+        "舞台",
+        "裙装"
+      ],
+      "reference_kind": "wardrobe_concept",
+      "pose_matched": false,
+      "pose_caption": "穿搭概念 · 姿态未匹配",
+      "intended_case_labels": [
+        "闪身步",
+        "浪子踢球",
+        "YooA",
+        "Nayeon"
+      ],
+      "fashion_mood": "bold",
+      "fashion_mood_label": "大胆舞台",
+      "media_type": "generated_static_reference",
+      "video_complete": false
+    },
+    {
+      "id": "noir_asymmetric_cel_v6",
+      "case": "wardrobe_concept",
+      "case_label": "穿搭概念",
+      "title": "黑色不对称舞台",
+      "category": "semi",
+      "category_label": "半写实动画",
+      "preview_url": "fashion_media/f3d898af47968a98feccd27f094f09cafea1b2f98660cae5d75ecef04fd26056_preview.webp",
+      "original_url": "fashion_media/f3d898af47968a98feccd27f094f09cafea1b2f98660cae5d75ecef04fd26056.png",
+      "sha256": "f3d898af47968a98feccd27f094f09cafea1b2f98660cae5d75ecef04fd26056",
+      "width": 948,
+      "height": 1659,
+      "look_code": "NEW LOOK 08",
+      "is_new": true,
+      "outfit_types": [
+        "stage",
+        "dress"
+      ],
+      "outfit_labels": [
+        "舞台",
+        "裙装"
+      ],
+      "reference_kind": "wardrobe_concept",
+      "pose_matched": false,
+      "pose_caption": "穿搭概念 · 姿态未匹配",
+      "intended_case_labels": [
+        "闪身步",
+        "浪子踢球",
+        "YooA",
+        "Nayeon"
+      ],
+      "fashion_mood": "bold",
+      "fashion_mood_label": "大胆舞台",
+      "media_type": "generated_static_reference",
+      "video_complete": false
+    },
+    {
+      "id": "nautical_editorial_real_v6",
+      "case": "wardrobe_concept",
+      "case_label": "穿搭概念",
+      "title": "白色海军休闲",
+      "category": "real",
+      "category_label": "写实",
+      "preview_url": "fashion_media/70b9b2a591cc873bdfa823060c714940656693b44933246173b616f993f84227_preview.webp",
+      "original_url": "fashion_media/70b9b2a591cc873bdfa823060c714940656693b44933246173b616f993f84227.png",
+      "sha256": "70b9b2a591cc873bdfa823060c714940656693b44933246173b616f993f84227",
+      "width": 948,
+      "height": 1659,
+      "look_code": "NEW LOOK 09",
+      "is_new": true,
+      "outfit_types": [
+        "trousers",
+        "casual"
+      ],
+      "outfit_labels": [
+        "裤装",
+        "休闲"
+      ],
+      "reference_kind": "wardrobe_concept",
+      "pose_matched": false,
+      "pose_caption": "穿搭概念 · 姿态未匹配",
+      "intended_case_labels": [
+        "闪身步",
+        "浪子踢球",
+        "YooA",
+        "Nayeon"
+      ],
+      "fashion_mood": "covered",
+      "fashion_mood_label": "保守叠穿",
+      "media_type": "generated_static_reference",
+      "video_complete": false
+    },
+    {
+      "id": "desert_tailoring_cel_v6",
+      "case": "wardrobe_concept",
+      "case_label": "穿搭概念",
+      "title": "沙色轻工装",
+      "category": "anime2d",
+      "category_label": "二次元 / 2D",
+      "preview_url": "fashion_media/f98b35ddc6a104e62eb83fb15d35db03263e4b3ecac877163a0578add4ea6071_preview.webp",
+      "original_url": "fashion_media/f98b35ddc6a104e62eb83fb15d35db03263e4b3ecac877163a0578add4ea6071.png",
+      "sha256": "f98b35ddc6a104e62eb83fb15d35db03263e4b3ecac877163a0578add4ea6071",
+      "width": 948,
+      "height": 1659,
+      "look_code": "NEW LOOK 10",
+      "is_new": true,
+      "outfit_types": [
+        "trousers",
+        "outdoor"
+      ],
+      "outfit_labels": [
+        "裤装",
+        "户外"
+      ],
+      "reference_kind": "wardrobe_concept",
+      "pose_matched": false,
+      "pose_caption": "穿搭概念 · 姿态未匹配",
+      "intended_case_labels": [
+        "闪身步",
+        "浪子踢球",
+        "YooA",
+        "Nayeon"
+      ],
+      "fashion_mood": "covered",
+      "fashion_mood_label": "保守叠穿",
+      "media_type": "generated_static_reference",
+      "video_complete": false
+    },
+    {
       "id": "shanshen_sportflare_real_v4",
       "case": "shanshen",
+      "case_label": "闪身步",
       "title": "极简运动",
       "category": "real",
       "category_label": "写实",
@@ -13,12 +378,29 @@
       "sha256": "23c71b1373310d9d0c59285e869a3ab88d362e2fec01097d11c193aefb2eb6d5",
       "width": 948,
       "height": 1659,
+      "look_code": "LOOK 01",
+      "is_new": false,
+      "outfit_types": [
+        "trousers",
+        "sport"
+      ],
+      "outfit_labels": [
+        "裤装",
+        "运动"
+      ],
+      "reference_kind": "pose_reference",
+      "pose_matched": true,
+      "pose_caption": "参考姿态：闪身步",
+      "intended_case_labels": [],
+      "fashion_mood": null,
+      "fashion_mood_label": null,
       "media_type": "generated_static_reference",
       "video_complete": false
     },
     {
       "id": "shanshen_noir_unitard_anime_v4",
       "case": "shanshen",
+      "case_label": "闪身步",
       "title": "黑色运动",
       "category": "anime2d",
       "category_label": "二次元 / 2D",
@@ -27,12 +409,27 @@
       "sha256": "3a1014297fe44b44faaf630366a902753be03a1327c2c1c9c39b0fcfb212a9d4",
       "width": 948,
       "height": 1659,
+      "look_code": "LOOK 02",
+      "is_new": false,
+      "outfit_types": [
+        "sport"
+      ],
+      "outfit_labels": [
+        "运动"
+      ],
+      "reference_kind": "pose_reference",
+      "pose_matched": true,
+      "pose_caption": "参考姿态：闪身步",
+      "intended_case_labels": [],
+      "fashion_mood": null,
+      "fashion_mood_label": null,
       "media_type": "generated_static_reference",
       "video_complete": false
     },
     {
       "id": "yooa_lemon_resort_real_v4",
       "case": "yooa",
+      "case_label": "YooA",
       "title": "柠檬碎花度假",
       "category": "real",
       "category_label": "写实",
@@ -41,12 +438,29 @@
       "sha256": "fe4b1e96d43bfc95dfb2cb9c0046680cef5d1b2a14c8ed674a7285f16e2adb49",
       "width": 948,
       "height": 1660,
+      "look_code": "LOOK 03",
+      "is_new": false,
+      "outfit_types": [
+        "dress",
+        "casual"
+      ],
+      "outfit_labels": [
+        "裙装",
+        "休闲"
+      ],
+      "reference_kind": "pose_reference",
+      "pose_matched": true,
+      "pose_caption": "参考姿态：YooA",
+      "intended_case_labels": [],
+      "fashion_mood": null,
+      "fashion_mood_label": null,
       "media_type": "generated_static_reference",
       "video_complete": false
     },
     {
       "id": "yooa_rose_satin_real_v4",
       "case": "yooa",
+      "case_label": "YooA",
       "title": "玫粉缎面裙",
       "category": "real",
       "category_label": "写实",
@@ -55,12 +469,27 @@
       "sha256": "7bf8c32e31be927035bb95ecb68bafd0b9f9324336040655bbb9af1af5fc2615",
       "width": 948,
       "height": 1659,
+      "look_code": "LOOK 04",
+      "is_new": false,
+      "outfit_types": [
+        "dress"
+      ],
+      "outfit_labels": [
+        "裙装"
+      ],
+      "reference_kind": "pose_reference",
+      "pose_matched": true,
+      "pose_caption": "参考姿态：YooA",
+      "intended_case_labels": [],
+      "fashion_mood": null,
+      "fashion_mood_label": null,
       "media_type": "generated_static_reference",
       "video_complete": false
     },
     {
       "id": "yooa_aqua_stage_real_v4",
       "case": "yooa",
+      "case_label": "YooA",
       "title": "冰蓝舞台套装",
       "category": "real",
       "category_label": "写实",
@@ -69,12 +498,29 @@
       "sha256": "86614792d37c53fe7e5649e84df8935aa55e99f984ed1fffc00820fd79dc6966",
       "width": 948,
       "height": 1659,
+      "look_code": "LOOK 05",
+      "is_new": false,
+      "outfit_types": [
+        "dress",
+        "stage"
+      ],
+      "outfit_labels": [
+        "裙装",
+        "舞台"
+      ],
+      "reference_kind": "pose_reference",
+      "pose_matched": true,
+      "pose_caption": "参考姿态：YooA",
+      "intended_case_labels": [],
+      "fashion_mood": null,
+      "fashion_mood_label": null,
       "media_type": "generated_static_reference",
       "video_complete": false
     },
     {
       "id": "yooa_citrus_pop_anime_v4",
       "case": "yooa",
+      "case_label": "YooA",
       "title": "橙薄荷撞色",
       "category": "semi",
       "category_label": "半写实动画",
@@ -83,12 +529,29 @@
       "sha256": "b7400d36f86023d9246974648b04f49b4da1defa1ecd01cf2fc83d2a960d0671",
       "width": 948,
       "height": 1659,
+      "look_code": "LOOK 06",
+      "is_new": false,
+      "outfit_types": [
+        "dress",
+        "casual"
+      ],
+      "outfit_labels": [
+        "裙装",
+        "休闲"
+      ],
+      "reference_kind": "pose_reference",
+      "pose_matched": true,
+      "pose_caption": "参考姿态：YooA",
+      "intended_case_labels": [],
+      "fashion_mood": null,
+      "fashion_mood_label": null,
       "media_type": "generated_static_reference",
       "video_complete": false
     },
     {
       "id": "yooa_rose_cel_v4",
       "case": "yooa",
+      "case_label": "YooA",
       "title": "樱粉缎面",
       "category": "anime2d",
       "category_label": "二次元 / 2D",
@@ -97,12 +560,27 @@
       "sha256": "381509dc399d7e540f437ceb767df9bbb239b3a7d38408389281a6fec4846e21",
       "width": 948,
       "height": 1659,
+      "look_code": "LOOK 07",
+      "is_new": false,
+      "outfit_types": [
+        "dress"
+      ],
+      "outfit_labels": [
+        "裙装"
+      ],
+      "reference_kind": "pose_reference",
+      "pose_matched": true,
+      "pose_caption": "参考姿态：YooA",
+      "intended_case_labels": [],
+      "fashion_mood": null,
+      "fashion_mood_label": null,
       "media_type": "generated_static_reference",
       "video_complete": false
     },
     {
       "id": "yooa_silver_cel_v4",
       "case": "yooa",
+      "case_label": "YooA",
       "title": "银白舞台",
       "category": "anime2d",
       "category_label": "二次元 / 2D",
@@ -111,6 +589,22 @@
       "sha256": "c582e498ec200a6390ba440343e6def37b60abc11d09a93e3228f5e210fc686d",
       "width": 948,
       "height": 1659,
+      "look_code": "LOOK 08",
+      "is_new": false,
+      "outfit_types": [
+        "dress",
+        "stage"
+      ],
+      "outfit_labels": [
+        "裙装",
+        "舞台"
+      ],
+      "reference_kind": "pose_reference",
+      "pose_matched": true,
+      "pose_caption": "参考姿态：YooA",
+      "intended_case_labels": [],
+      "fashion_mood": null,
+      "fashion_mood_label": null,
       "media_type": "generated_static_reference",
       "video_complete": false
     }
