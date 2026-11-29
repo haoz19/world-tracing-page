@@ -1,0 +1,1690 @@
+{
+  "dataset": "wt-wild17-h3-20261129",
+  "candidates": [
+    {
+      "id": "shanshen_azure_nativeFL73_novel65",
+      "case": "shanshen_salon",
+      "title": "闪身步 · Azure 动漫 / 新镜头",
+      "group": "identity",
+      "method": "H3 原生首尾图 + mesh 深度 · 未微调",
+      "camera_condition": "目标相机 0→65°，加升降与推拉；动作持续前进",
+      "identity": "Azure · 首尾外观参考",
+      "quality_note": "推荐候选：人物、服装和脸部稳定，侧视变化清楚，原动作整体可辨识；局部手部和姿态仍有生成差异。原生 768×1344、73 帧，首尾外观图为另行制作的生成输入。已结合原视频复查，不能只凭与粗深度轮廓不同就判断动作丢失。",
+      "geometry_note": "点云与 mesh 都是同一时刻、同一新相机方向下的实际结果。Mesh 使用珍珠白展示材质，保留头发孔洞、腰部层状面及逐帧表面波动；光晕和材质不代表几何修复。",
+      "review_state": "candidate",
+      "original_source_id": "tiktok_7699071328246140180",
+      "stage_quality": {
+        "geometry": "candidate",
+        "mesh": "candidate",
+        "generated": "candidate"
+      },
+      "accepted_by_review": false,
+      "reference_image": {
+        "url": "media/548b538020add9c9f8ef638f616edadcf22a30398bb505328169176df18023f8.jpg",
+        "label": "新角色的首帧与末帧外观参考；与实际生成请求逐图 SHA 对齐",
+        "sha256": "548b538020add9c9f8ef638f616edadcf22a30398bb505328169176df18023f8"
+      },
+      "tracks": [
+        {
+          "label": "原视频人物 · 原相机",
+          "kind": "source",
+          "url": "media/6dea81eee8178681868cfdf255a177623f064491ba1c8b4b27901db1d8dc5c9f.mp4",
+          "poster": "media/6dea81eee8178681868cfdf255a177623f064491ba1c8b4b27901db1d8dc5c9f_native.jpg",
+          "sha256": "6dea81eee8178681868cfdf255a177623f064491ba1c8b4b27901db1d8dc5c9f",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "新相机下的 mesh 深度",
+          "kind": "condition",
+          "url": "media/df8c611a4cafeb11332737eeb2541ad915747ca91d109c46f16de277fa6967bd.mp4",
+          "poster": "media/df8c611a4cafeb11332737eeb2541ad915747ca91d109c46f16de277fa6967bd_native.jpg",
+          "sha256": "df8c611a4cafeb11332737eeb2541ad915747ca91d109c46f16de277fa6967bd",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "H3 实际生成 · 新 ID",
+          "kind": "generated",
+          "url": "media/a91650d0a29dce57d7e3d00cfb55e0c1c4cdc3695bb3fc461cd2241ee0aee103.mp4",
+          "poster": "media/a91650d0a29dce57d7e3d00cfb55e0c1c4cdc3695bb3fc461cd2241ee0aee103_native.jpg",
+          "sha256": "a91650d0a29dce57d7e3d00cfb55e0c1c4cdc3695bb3fc461cd2241ee0aee103",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "World Tracing 动态点云",
+          "kind": "geometry",
+          "url": "media/eba440e86a11db08baf03c6854c4bf3d31a56bf0bafa64b03779e96f89acc679.mp4",
+          "poster": "media/eba440e86a11db08baf03c6854c4bf3d31a56bf0bafa64b03779e96f89acc679_native.jpg",
+          "sha256": "eba440e86a11db08baf03c6854c4bf3d31a56bf0bafa64b03779e96f89acc679",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 448,
+            "height": 640,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "实际相机轨迹 · 俯视示意",
+          "kind": "camera",
+          "url": "media/dfec5331790bcf677968b990dbd63848c9159a65ee7995b0da658902b0ae8203.mp4",
+          "poster": "media/dfec5331790bcf677968b990dbd63848c9159a65ee7995b0da658902b0ae8203_native.jpg",
+          "sha256": "dfec5331790bcf677968b990dbd63848c9159a65ee7995b0da658902b0ae8203",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 384,
+            "height": 424,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "WT + Omni 动态 mesh sequence",
+          "kind": "mesh",
+          "url": "media/642872d901b1655917de01df55ee1456cde2a1bc2b35cad04ab3e16fa4500877.mp4",
+          "poster": "media/642872d901b1655917de01df55ee1456cde2a1bc2b35cad04ab3e16fa4500877_native.jpg",
+          "sha256": "642872d901b1655917de01df55ee1456cde2a1bc2b35cad04ab3e16fa4500877",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 1120,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        }
+      ]
+    },
+    {
+      "id": "yooa_original_observedRGB_native73_novel65",
+      "case": "aesthetic_yooa_bon_voyage_turn_safe_dense73",
+      "title": "YooA · 原人物 / RGB 引导",
+      "group": "wild",
+      "method": "H3 原生首帧 + mesh 深度 + 逐帧可见 RGB · 未微调",
+      "camera_condition": "目标相机 0→65°，加升降与推拉；动作持续前进",
+      "identity": "原人物 · 首帧与实际可见区域 RGB",
+      "quality_note": "原人物方法改进候选：转身时保持背面长发，较旧版少了擅自回头，结尾动作也更接近输入。末段抬臂偏早，脸和手仍偏软，F72 前臂、肩和头发边缘有重影。保留完整 73 帧 768×1344 原生输出；这是实际可见 RGB 引导，不是新一轮微调，也未修脸或补帧。",
+      "geometry_note": "点云和 mesh 按实际动态时刻与新相机展示。Mesh 使用珍珠白展示材质；F34–37 背部和裙腿仍有粗糙接缝，F64 胸侧有小离散块，脸手几何较粗。保留真实表面，未填洞或修改几何。",
+      "review_state": "candidate",
+      "original_source_id": "yooa_bon_sbs_full_source",
+      "stage_quality": {
+        "geometry": "candidate",
+        "mesh": "needs_improvement",
+        "generated": "candidate"
+      },
+      "accepted_by_review": false,
+      "reference_image": {
+        "url": "media/30c926f62b854825d51418d1ea1b55f639b5d9ac9de404e57b333891a5de5f8f.png",
+        "label": "实际提供给 H3 的原视频首帧外观参考",
+        "sha256": "30c926f62b854825d51418d1ea1b55f639b5d9ac9de404e57b333891a5de5f8f"
+      },
+      "tracks": [
+        {
+          "label": "原视频人物 · 对齐预览",
+          "kind": "source",
+          "url": "media/9d0659961e02145a452b3b234a84bf48cd3f03a97264e1d78261eaccc91e7313.mp4",
+          "poster": "media/9d0659961e02145a452b3b234a84bf48cd3f03a97264e1d78261eaccc91e7313_native.jpg",
+          "sha256": "9d0659961e02145a452b3b234a84bf48cd3f03a97264e1d78261eaccc91e7313",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "新相机下的 mesh 深度",
+          "kind": "condition",
+          "url": "media/c4f64ec39cb2be3ff0b05dd942350cfe1e2c67b8d9f8224f4607b48daee56c69.mp4",
+          "poster": "media/c4f64ec39cb2be3ff0b05dd942350cfe1e2c67b8d9f8224f4607b48daee56c69_native.jpg",
+          "sha256": "c4f64ec39cb2be3ff0b05dd942350cfe1e2c67b8d9f8224f4607b48daee56c69",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "H3 实际生成 · 逐帧可见 RGB 引导",
+          "kind": "generated",
+          "url": "media/a2921da3157ab5bb1638e0ed68a5c15447e917a74a227912d1b83758b89fe56e.mp4",
+          "poster": "media/a2921da3157ab5bb1638e0ed68a5c15447e917a74a227912d1b83758b89fe56e_native.jpg",
+          "sha256": "a2921da3157ab5bb1638e0ed68a5c15447e917a74a227912d1b83758b89fe56e",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "World Tracing 动态点云",
+          "kind": "geometry",
+          "url": "media/2c5bbbd0d1c122f213f4fd709a95fa7cd520e69bd43eb76b08e76cb2ab38f498.mp4",
+          "poster": "media/2c5bbbd0d1c122f213f4fd709a95fa7cd520e69bd43eb76b08e76cb2ab38f498_native.jpg",
+          "sha256": "2c5bbbd0d1c122f213f4fd709a95fa7cd520e69bd43eb76b08e76cb2ab38f498",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 448,
+            "height": 640,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "实际相机轨迹 · 俯视示意",
+          "kind": "camera",
+          "url": "media/f63c5261a4e2c2ecdf779a098eea4d14e64ce7f80223738fd47328a0fbfb76e9.mp4",
+          "poster": "media/f63c5261a4e2c2ecdf779a098eea4d14e64ce7f80223738fd47328a0fbfb76e9_native.jpg",
+          "sha256": "f63c5261a4e2c2ecdf779a098eea4d14e64ce7f80223738fd47328a0fbfb76e9",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 384,
+            "height": 424,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "WT + Omni 动态 mesh sequence",
+          "kind": "mesh",
+          "url": "media/e49c53d03c436a67d0ec21cfa560bef24a42e7b1d2f0d5cee58b4db3573c11bc.mp4",
+          "poster": "media/e49c53d03c436a67d0ec21cfa560bef24a42e7b1d2f0d5cee58b4db3573c11bc_native.jpg",
+          "sha256": "e49c53d03c436a67d0ec21cfa560bef24a42e7b1d2f0d5cee58b4db3573c11bc",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 1120,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        }
+      ]
+    },
+    {
+      "id": "yooa_violet_native73_novel65",
+      "case": "aesthetic_yooa_bon_voyage_turn_safe_dense73",
+      "title": "YooA · Violet 动漫 / 新镜头",
+      "group": "identity",
+      "method": "H3 原生首尾图 + mesh 深度 · 未微调",
+      "camera_condition": "目标相机 0→65°，加升降与推拉；动作持续前进",
+      "identity": "Violet · 首尾外观参考",
+      "quality_note": "推荐换 ID 剪辑候选：脸、服装和侧视效果较好，转身与舞步清楚；原始 73 帧末帧存在明显跳变，局部举臂节奏仍有偏差。可考虑前 72 帧，完整原片保留供对照。实际原生输出 768×1344，未作补帧或修脸。",
+      "geometry_note": "点云和 mesh 按实际动态时刻与新相机展示。Mesh 使用珍珠白展示材质；F34–37 背部和裙腿仍有粗糙接缝，F64 胸侧有小离散块，脸手几何较粗。保留真实表面，未填洞或修改几何。",
+      "review_state": "candidate",
+      "original_source_id": "yooa_bon_sbs_full_source",
+      "stage_quality": {
+        "geometry": "candidate",
+        "mesh": "needs_improvement",
+        "generated": "candidate"
+      },
+      "accepted_by_review": false,
+      "reference_image": {
+        "url": "media/10e9cddf7ad5a388347019f37142fae59425fa392de71cbc3f33b01419a93e9b.jpg",
+        "label": "新角色的首帧与末帧外观参考；与实际生成请求逐图 SHA 对齐",
+        "sha256": "10e9cddf7ad5a388347019f37142fae59425fa392de71cbc3f33b01419a93e9b"
+      },
+      "tracks": [
+        {
+          "label": "原视频人物 · 对齐预览",
+          "kind": "source",
+          "url": "media/9d0659961e02145a452b3b234a84bf48cd3f03a97264e1d78261eaccc91e7313.mp4",
+          "poster": "media/9d0659961e02145a452b3b234a84bf48cd3f03a97264e1d78261eaccc91e7313_native.jpg",
+          "sha256": "9d0659961e02145a452b3b234a84bf48cd3f03a97264e1d78261eaccc91e7313",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "新相机下的 mesh 深度",
+          "kind": "condition",
+          "url": "media/c4f64ec39cb2be3ff0b05dd942350cfe1e2c67b8d9f8224f4607b48daee56c69.mp4",
+          "poster": "media/c4f64ec39cb2be3ff0b05dd942350cfe1e2c67b8d9f8224f4607b48daee56c69_native.jpg",
+          "sha256": "c4f64ec39cb2be3ff0b05dd942350cfe1e2c67b8d9f8224f4607b48daee56c69",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "H3 实际生成 · 新 ID",
+          "kind": "generated",
+          "url": "media/a5d39e2931d2e0269aed5c6b37cba2d8844f9345c458d6eb33633ad7f4f5f1cc.mp4",
+          "poster": "media/a5d39e2931d2e0269aed5c6b37cba2d8844f9345c458d6eb33633ad7f4f5f1cc_native.jpg",
+          "sha256": "a5d39e2931d2e0269aed5c6b37cba2d8844f9345c458d6eb33633ad7f4f5f1cc",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "World Tracing 动态点云",
+          "kind": "geometry",
+          "url": "media/2c5bbbd0d1c122f213f4fd709a95fa7cd520e69bd43eb76b08e76cb2ab38f498.mp4",
+          "poster": "media/2c5bbbd0d1c122f213f4fd709a95fa7cd520e69bd43eb76b08e76cb2ab38f498_native.jpg",
+          "sha256": "2c5bbbd0d1c122f213f4fd709a95fa7cd520e69bd43eb76b08e76cb2ab38f498",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 448,
+            "height": 640,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "实际相机轨迹 · 俯视示意",
+          "kind": "camera",
+          "url": "media/f63c5261a4e2c2ecdf779a098eea4d14e64ce7f80223738fd47328a0fbfb76e9.mp4",
+          "poster": "media/f63c5261a4e2c2ecdf779a098eea4d14e64ce7f80223738fd47328a0fbfb76e9_native.jpg",
+          "sha256": "f63c5261a4e2c2ecdf779a098eea4d14e64ce7f80223738fd47328a0fbfb76e9",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 384,
+            "height": 424,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "WT + Omni 动态 mesh sequence",
+          "kind": "mesh",
+          "url": "media/e49c53d03c436a67d0ec21cfa560bef24a42e7b1d2f0d5cee58b4db3573c11bc.mp4",
+          "poster": "media/e49c53d03c436a67d0ec21cfa560bef24a42e7b1d2f0d5cee58b4db3573c11bc_native.jpg",
+          "sha256": "e49c53d03c436a67d0ec21cfa560bef24a42e7b1d2f0d5cee58b4db3573c11bc",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 1120,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        }
+      ]
+    },
+    {
+      "id": "curry_original_native73_novel55",
+      "case": "curry_corner_warmup_tight_dense73",
+      "title": "库里 · 投篮 / 新镜头",
+      "group": "wild",
+      "method": "H3 原生真实首帧 + mesh 深度 · 未微调",
+      "camera_condition": "目标相机 0→55°，动作持续前进",
+      "identity": "原人物 · 真实首帧参考",
+      "quality_note": "体育候选：接球、下蹲、出手和落地清楚，新视角变化可辨。源人物较小，脸仍偏软，衣服细节有改写；F25–29 额外球运动由模型生成，不能视为 WT 重建出的球轨迹。末段手臂姿势有偏移。完整 73 帧原生 768×1344，未修脸或补帧。",
+      "geometry_note": "实际动态几何展示，仍需改进：F9 持球处有孔洞，F24 球形不完整，F32–36 手部 mesh 明显膨大。源中没有第二个球。点云/mesh 仅保留实际观察到的 F0–24 球，未补造离开画面的球轨迹；保持原相机完整构图，因此人物较小。",
+      "review_state": "candidate",
+      "original_source_id": "curry_corner_warmup_full_source",
+      "stage_quality": {
+        "geometry": "candidate",
+        "mesh": "needs_improvement",
+        "generated": "candidate"
+      },
+      "accepted_by_review": false,
+      "reference_image": {
+        "url": "media/9f1489c715826362e2e1832df8b598eb3bd019eb73d29355544c2dcba0f93370.png",
+        "label": "实际提供给 H3 的原视频首帧外观参考",
+        "sha256": "9f1489c715826362e2e1832df8b598eb3bd019eb73d29355544c2dcba0f93370"
+      },
+      "tracks": [
+        {
+          "label": "原视频人物 · 对齐预览",
+          "kind": "source",
+          "url": "media/56e986e8b117dc8193144d16d5eb8d6ab99ac512ce347e1a1dd3cf71f9cda088.mp4",
+          "poster": "media/56e986e8b117dc8193144d16d5eb8d6ab99ac512ce347e1a1dd3cf71f9cda088_native.jpg",
+          "sha256": "56e986e8b117dc8193144d16d5eb8d6ab99ac512ce347e1a1dd3cf71f9cda088",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "新相机下的 mesh 深度",
+          "kind": "condition",
+          "url": "media/9512c8f0726b9125177a014d313915f3e60da74c0faa4c6852c6046728844b13.mp4",
+          "poster": "media/9512c8f0726b9125177a014d313915f3e60da74c0faa4c6852c6046728844b13_native.jpg",
+          "sha256": "9512c8f0726b9125177a014d313915f3e60da74c0faa4c6852c6046728844b13",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "H3 实际生成 · 原人物参考",
+          "kind": "generated",
+          "url": "media/6e0ce48c009c8e2ad1d1dc0ea749598d5ddd16d183ad107638baf0c2aebbfc40.mp4",
+          "poster": "media/6e0ce48c009c8e2ad1d1dc0ea749598d5ddd16d183ad107638baf0c2aebbfc40_native.jpg",
+          "sha256": "6e0ce48c009c8e2ad1d1dc0ea749598d5ddd16d183ad107638baf0c2aebbfc40",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "World Tracing 动态点云",
+          "kind": "geometry",
+          "url": "media/31b4e223755d27df8b33293da95530722f534f959cd379bc29b20a1ade3ef30e.mp4",
+          "poster": "media/31b4e223755d27df8b33293da95530722f534f959cd379bc29b20a1ade3ef30e_native.jpg",
+          "sha256": "31b4e223755d27df8b33293da95530722f534f959cd379bc29b20a1ade3ef30e",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 448,
+            "height": 640,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "实际相机轨迹 · 俯视示意",
+          "kind": "camera",
+          "url": "media/613f250295ec8f6fdfea33fec01a341def705cc32c792c33b34b248f68c538b1.mp4",
+          "poster": "media/613f250295ec8f6fdfea33fec01a341def705cc32c792c33b34b248f68c538b1_native.jpg",
+          "sha256": "613f250295ec8f6fdfea33fec01a341def705cc32c792c33b34b248f68c538b1",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 384,
+            "height": 424,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "WT + Omni 动态 mesh sequence",
+          "kind": "mesh",
+          "url": "media/1f0db4e389c3ffccbae8b915ae23b3cb3206753cfecfe73e2f2eaa7103087851.mp4",
+          "poster": "media/1f0db4e389c3ffccbae8b915ae23b3cb3206753cfecfe73e2f2eaa7103087851_native.jpg",
+          "sha256": "1f0db4e389c3ffccbae8b915ae23b3cb3206753cfecfe73e2f2eaa7103087851",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 1120,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        }
+      ]
+    },
+    {
+      "id": "taeyeon_original_native73_novel55",
+      "case": "aesthetic_taeyeon_invu_gesture_dense73",
+      "title": "Taeyeon · 原人物 / 新镜头",
+      "group": "wild",
+      "method": "H3 原生真实首帧 + mesh 深度 · 未微调",
+      "camera_condition": "目标相机 0→55°，动作持续前进",
+      "identity": "原人物 · 真实首帧参考",
+      "quality_note": "前段美观候选：脸、银发头饰、服装和长靴较稳定，举臂与侧视可辨。F66–72 模型把原本放下的双臂改成张开，部分身体转动也被弱化，完整动作仍需优化。保留完整 73 帧 768×1344 原生输出；未修脸或补帧。",
+      "geometry_note": "实际点云与 WT+Omni 动态 mesh，按同一相机与真实时刻展示。全身、举臂和步行可辨；脸手几何较粗，腰部有接缝，F47 手臂有局部变化。珍珠白为展示材质，未修补或插值几何。",
+      "review_state": "candidate",
+      "original_source_id": "taeyeon_invu_studiochoom_full_source",
+      "stage_quality": {
+        "geometry": "candidate",
+        "mesh": "candidate",
+        "generated": "candidate"
+      },
+      "accepted_by_review": false,
+      "reference_image": {
+        "url": "media/daf7a71fe875e2fc83d08bd77254caf9473703e135e29c2074cc0c5ad13b16e9.png",
+        "label": "实际提供给 H3 的原视频首帧外观参考",
+        "sha256": "daf7a71fe875e2fc83d08bd77254caf9473703e135e29c2074cc0c5ad13b16e9"
+      },
+      "tracks": [
+        {
+          "label": "原视频人物 · 对齐预览",
+          "kind": "source",
+          "url": "media/21d7527502ddff2fc016993aaded0d6a52728aa5639bb9c2be40ec887f2968d3.mp4",
+          "poster": "media/21d7527502ddff2fc016993aaded0d6a52728aa5639bb9c2be40ec887f2968d3_native.jpg",
+          "sha256": "21d7527502ddff2fc016993aaded0d6a52728aa5639bb9c2be40ec887f2968d3",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "新相机下的 mesh 深度",
+          "kind": "condition",
+          "url": "media/88de3aef139af227da850e18eec8a0812207beaebcd50a6d3fcda2e9bf98c291.mp4",
+          "poster": "media/88de3aef139af227da850e18eec8a0812207beaebcd50a6d3fcda2e9bf98c291_native.jpg",
+          "sha256": "88de3aef139af227da850e18eec8a0812207beaebcd50a6d3fcda2e9bf98c291",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "H3 实际生成 · 原人物参考",
+          "kind": "generated",
+          "url": "media/cc3289cd10dcb65eeed3370ef2046207180398b6dede9ecb52787f79b593d101.mp4",
+          "poster": "media/cc3289cd10dcb65eeed3370ef2046207180398b6dede9ecb52787f79b593d101_native.jpg",
+          "sha256": "cc3289cd10dcb65eeed3370ef2046207180398b6dede9ecb52787f79b593d101",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "World Tracing 动态点云",
+          "kind": "geometry",
+          "url": "media/4206171cf4ea682e0ad5c250d62d3d723784ea686760ba721e4db5286a36fd64.mp4",
+          "poster": "media/4206171cf4ea682e0ad5c250d62d3d723784ea686760ba721e4db5286a36fd64_native.jpg",
+          "sha256": "4206171cf4ea682e0ad5c250d62d3d723784ea686760ba721e4db5286a36fd64",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 448,
+            "height": 640,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "实际相机轨迹 · 俯视示意",
+          "kind": "camera",
+          "url": "media/ac67e8d03cac03adf72dac995f245e0cd2822941a3e7b9ecc72127654a2595f5.mp4",
+          "poster": "media/ac67e8d03cac03adf72dac995f245e0cd2822941a3e7b9ecc72127654a2595f5_native.jpg",
+          "sha256": "ac67e8d03cac03adf72dac995f245e0cd2822941a3e7b9ecc72127654a2595f5",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 384,
+            "height": 424,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "WT + Omni 动态 mesh sequence",
+          "kind": "mesh",
+          "url": "media/f440c06be58dd12285823d77bbbc58ae1135d26e38c552095cda4e57e1233ca3.mp4",
+          "poster": "media/f440c06be58dd12285823d77bbbc58ae1135d26e38c552095cda4e57e1233ca3_native.jpg",
+          "sha256": "f440c06be58dd12285823d77bbbc58ae1135d26e38c552095cda4e57e1233ca3",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 1120,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        }
+      ]
+    },
+    {
+      "id": "langzi_crimson_native73_novelminus60",
+      "case": "langzi_salon_core_safe_retimed_dense73",
+      "title": "浪子踢球 · Crimson 换装 / 新镜头",
+      "group": "identity",
+      "method": "H3 原生首尾图 + mesh 深度 · 未微调",
+      "camera_condition": "目标相机 0→−60°，加升降与推拉；动作持续前进",
+      "identity": "Crimson · 首尾外观参考",
+      "quality_note": "换 ID 动作候选：角色和脸稳定，踢腿、交叉步清楚；镜头变化较弱，末段转向偏急。与闪身步是同一原视频不同动作段，按一个来源计数；0.9222 倍轻微慢动作，未补帧。",
+      "geometry_note": "实际点云与 WT+Omni mesh，采用同一新相机与真实动作时刻。踢腿、落地连续可辨；头帽局部轮廓突出，F66–68 手部融合。保留这些几何限制。此片段和闪身步来自同一个原视频的不同动作段，时间已按统一 73 帧预览。",
+      "review_state": "candidate",
+      "original_source_id": "tiktok_7699071328246140180",
+      "stage_quality": {
+        "geometry": "candidate",
+        "mesh": "candidate",
+        "generated": "candidate"
+      },
+      "accepted_by_review": false,
+      "reference_image": {
+        "url": "media/71af1d480e276c1867c30e8559a1779c5f6fd5276abf2651d9db7685910fe19c.jpg",
+        "label": "Crimson 首尾外观参考；末图为另行制作的新视角参考",
+        "sha256": "71af1d480e276c1867c30e8559a1779c5f6fd5276abf2651d9db7685910fe19c"
+      },
+      "tracks": [
+        {
+          "label": "原视频人物 · 对齐预览",
+          "kind": "source",
+          "url": "media/3825fb4b4e84cef9e1e9ccfbb890cba20c96d44aaf073dbffe6db1ebafab7bc9.mp4",
+          "poster": "media/3825fb4b4e84cef9e1e9ccfbb890cba20c96d44aaf073dbffe6db1ebafab7bc9_native.jpg",
+          "sha256": "3825fb4b4e84cef9e1e9ccfbb890cba20c96d44aaf073dbffe6db1ebafab7bc9",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "新相机下的 mesh 深度",
+          "kind": "condition",
+          "url": "media/3cb362ad4c2404d78de435f2581eed8d35cf0686c5693bf7ee1dd8a79e72540f.mp4",
+          "poster": "media/3cb362ad4c2404d78de435f2581eed8d35cf0686c5693bf7ee1dd8a79e72540f_native.jpg",
+          "sha256": "3cb362ad4c2404d78de435f2581eed8d35cf0686c5693bf7ee1dd8a79e72540f",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "H3 实际生成 · 新 ID",
+          "kind": "generated",
+          "url": "media/97f0190334352c073c4011f27d0a276814404e7868f234b8eead8ea94e218725.mp4",
+          "poster": "media/97f0190334352c073c4011f27d0a276814404e7868f234b8eead8ea94e218725_native.jpg",
+          "sha256": "97f0190334352c073c4011f27d0a276814404e7868f234b8eead8ea94e218725",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "World Tracing 动态点云",
+          "kind": "geometry",
+          "url": "media/6450ecdb6e35f62764175a11f387a8869a1336766a9adf8b727ce80422ddde41.mp4",
+          "poster": "media/6450ecdb6e35f62764175a11f387a8869a1336766a9adf8b727ce80422ddde41_native.jpg",
+          "sha256": "6450ecdb6e35f62764175a11f387a8869a1336766a9adf8b727ce80422ddde41",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 448,
+            "height": 640,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "实际相机轨迹 · 俯视示意",
+          "kind": "camera",
+          "url": "media/a310f10d59ee5c642898e650402bc391b0b5c5763d621fc2a729792e45e373e4.mp4",
+          "poster": "media/a310f10d59ee5c642898e650402bc391b0b5c5763d621fc2a729792e45e373e4_native.jpg",
+          "sha256": "a310f10d59ee5c642898e650402bc391b0b5c5763d621fc2a729792e45e373e4",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 384,
+            "height": 424,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "WT + Omni 动态 mesh sequence",
+          "kind": "mesh",
+          "url": "media/b02534b7006dee92dc0928f4812a5466c683b74dfd1477fd2bdd36ca1ca52b55.mp4",
+          "poster": "media/b02534b7006dee92dc0928f4812a5466c683b74dfd1477fd2bdd36ca1ca52b55_native.jpg",
+          "sha256": "b02534b7006dee92dc0928f4812a5466c683b74dfd1477fd2bdd36ca1ca52b55",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 1120,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        }
+      ]
+    },
+    {
+      "id": "shanshen_azure_nativeFL73_control150",
+      "case": "shanshen_salon",
+      "title": "闪身步 · Azure / 更强深度对照",
+      "group": "identity",
+      "method": "H3 首尾图 + mesh 深度 · 强度 1.5",
+      "camera_condition": "目标相机 0→65°，加升降与推拉；动作持续前进",
+      "identity": "Azure · 首尾外观参考",
+      "quality_note": "对照候选：脸和服装稳定，部分侧向朝向与腿部位置更接近目标；整体动作控制未彻底解决，局部手臂仍有差异和短暂模糊。与强度 1.0 使用相同实际噪声及输入，不是新的独立案例。",
+      "geometry_note": "点云与 mesh 都是同一时刻、同一新相机方向下的实际结果。Mesh 使用珍珠白展示材质，保留头发孔洞、腰部层状面及逐帧表面波动；光晕和材质不代表几何修复。",
+      "review_state": "candidate",
+      "original_source_id": "tiktok_7699071328246140180",
+      "stage_quality": {
+        "geometry": "candidate",
+        "mesh": "candidate",
+        "generated": "candidate"
+      },
+      "accepted_by_review": false,
+      "reference_image": {
+        "url": "media/548b538020add9c9f8ef638f616edadcf22a30398bb505328169176df18023f8.jpg",
+        "label": "新角色的首帧与末帧外观参考；与实际生成请求逐图 SHA 对齐",
+        "sha256": "548b538020add9c9f8ef638f616edadcf22a30398bb505328169176df18023f8"
+      },
+      "tracks": [
+        {
+          "label": "原视频人物 · 原相机",
+          "kind": "source",
+          "url": "media/6dea81eee8178681868cfdf255a177623f064491ba1c8b4b27901db1d8dc5c9f.mp4",
+          "poster": "media/6dea81eee8178681868cfdf255a177623f064491ba1c8b4b27901db1d8dc5c9f_native.jpg",
+          "sha256": "6dea81eee8178681868cfdf255a177623f064491ba1c8b4b27901db1d8dc5c9f",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "新相机下的 mesh 深度",
+          "kind": "condition",
+          "url": "media/df8c611a4cafeb11332737eeb2541ad915747ca91d109c46f16de277fa6967bd.mp4",
+          "poster": "media/df8c611a4cafeb11332737eeb2541ad915747ca91d109c46f16de277fa6967bd_native.jpg",
+          "sha256": "df8c611a4cafeb11332737eeb2541ad915747ca91d109c46f16de277fa6967bd",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "H3 实际生成 · 深度强度 1.5",
+          "kind": "generated",
+          "url": "media/1fd83a96df40b224bcde749d92590ef5d610b2340013b40332d74e8b41506fea.mp4",
+          "poster": "media/1fd83a96df40b224bcde749d92590ef5d610b2340013b40332d74e8b41506fea_native.jpg",
+          "sha256": "1fd83a96df40b224bcde749d92590ef5d610b2340013b40332d74e8b41506fea",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "World Tracing 动态点云",
+          "kind": "geometry",
+          "url": "media/eba440e86a11db08baf03c6854c4bf3d31a56bf0bafa64b03779e96f89acc679.mp4",
+          "poster": "media/eba440e86a11db08baf03c6854c4bf3d31a56bf0bafa64b03779e96f89acc679_native.jpg",
+          "sha256": "eba440e86a11db08baf03c6854c4bf3d31a56bf0bafa64b03779e96f89acc679",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 448,
+            "height": 640,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "实际相机轨迹 · 俯视示意",
+          "kind": "camera",
+          "url": "media/dfec5331790bcf677968b990dbd63848c9159a65ee7995b0da658902b0ae8203.mp4",
+          "poster": "media/dfec5331790bcf677968b990dbd63848c9159a65ee7995b0da658902b0ae8203_native.jpg",
+          "sha256": "dfec5331790bcf677968b990dbd63848c9159a65ee7995b0da658902b0ae8203",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 384,
+            "height": 424,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "WT + Omni 动态 mesh sequence",
+          "kind": "mesh",
+          "url": "media/642872d901b1655917de01df55ee1456cde2a1bc2b35cad04ab3e16fa4500877.mp4",
+          "poster": "media/642872d901b1655917de01df55ee1456cde2a1bc2b35cad04ab3e16fa4500877_native.jpg",
+          "sha256": "642872d901b1655917de01df55ee1456cde2a1bc2b35cad04ab3e16fa4500877",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 1120,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        }
+      ]
+    },
+    {
+      "id": "shanshen_original_nativeFirst73_novel65",
+      "case": "shanshen_salon",
+      "title": "闪身步 · 原人物 / 新镜头",
+      "group": "wild",
+      "method": "H3 原生真实首帧 + mesh 深度 · 未微调",
+      "camera_condition": "目标相机 0→65°，加升降与推拉；动作持续前进",
+      "identity": "原人物 · 只提供真实首帧",
+      "quality_note": "需改进对照：原人物与衣服基本保持，但画面偏软，部分动作节奏和收尾姿势有明显偏移。原生 768×1344、73 帧；源视频为 576×1024，输出尺寸不代表真实细节等比例提升。",
+      "geometry_note": "点云与 mesh 都是同一时刻、同一新相机方向下的实际结果。Mesh 使用珍珠白展示材质，保留头发孔洞、腰部层状面及逐帧表面波动；光晕和材质不代表几何修复。",
+      "review_state": "needs_improvement",
+      "original_source_id": "tiktok_7699071328246140180",
+      "stage_quality": {
+        "geometry": "candidate",
+        "mesh": "candidate",
+        "generated": "needs_improvement"
+      },
+      "accepted_by_review": false,
+      "reference_image": {
+        "url": "media/009ef755d837ea172ab8bd1e57e5984ead1cd568ea972e00652abbcb4417a341.png",
+        "label": "实际提供给 H3 的原视频首帧外观参考",
+        "sha256": "009ef755d837ea172ab8bd1e57e5984ead1cd568ea972e00652abbcb4417a341"
+      },
+      "tracks": [
+        {
+          "label": "原视频人物 · 原相机",
+          "kind": "source",
+          "url": "media/6dea81eee8178681868cfdf255a177623f064491ba1c8b4b27901db1d8dc5c9f.mp4",
+          "poster": "media/6dea81eee8178681868cfdf255a177623f064491ba1c8b4b27901db1d8dc5c9f_native.jpg",
+          "sha256": "6dea81eee8178681868cfdf255a177623f064491ba1c8b4b27901db1d8dc5c9f",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "新相机下的 mesh 深度",
+          "kind": "condition",
+          "url": "media/df8c611a4cafeb11332737eeb2541ad915747ca91d109c46f16de277fa6967bd.mp4",
+          "poster": "media/df8c611a4cafeb11332737eeb2541ad915747ca91d109c46f16de277fa6967bd_native.jpg",
+          "sha256": "df8c611a4cafeb11332737eeb2541ad915747ca91d109c46f16de277fa6967bd",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "H3 实际生成 · 原人物",
+          "kind": "generated",
+          "url": "media/97453168db7bdb51ba98eb825c525e9812a1541df505883522c5f00f700026a7.mp4",
+          "poster": "media/97453168db7bdb51ba98eb825c525e9812a1541df505883522c5f00f700026a7_native.jpg",
+          "sha256": "97453168db7bdb51ba98eb825c525e9812a1541df505883522c5f00f700026a7",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "World Tracing 动态点云",
+          "kind": "geometry",
+          "url": "media/eba440e86a11db08baf03c6854c4bf3d31a56bf0bafa64b03779e96f89acc679.mp4",
+          "poster": "media/eba440e86a11db08baf03c6854c4bf3d31a56bf0bafa64b03779e96f89acc679_native.jpg",
+          "sha256": "eba440e86a11db08baf03c6854c4bf3d31a56bf0bafa64b03779e96f89acc679",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 448,
+            "height": 640,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "实际相机轨迹 · 俯视示意",
+          "kind": "camera",
+          "url": "media/dfec5331790bcf677968b990dbd63848c9159a65ee7995b0da658902b0ae8203.mp4",
+          "poster": "media/dfec5331790bcf677968b990dbd63848c9159a65ee7995b0da658902b0ae8203_native.jpg",
+          "sha256": "dfec5331790bcf677968b990dbd63848c9159a65ee7995b0da658902b0ae8203",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 384,
+            "height": 424,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "WT + Omni 动态 mesh sequence",
+          "kind": "mesh",
+          "url": "media/642872d901b1655917de01df55ee1456cde2a1bc2b35cad04ab3e16fa4500877.mp4",
+          "poster": "media/642872d901b1655917de01df55ee1456cde2a1bc2b35cad04ab3e16fa4500877_native.jpg",
+          "sha256": "642872d901b1655917de01df55ee1456cde2a1bc2b35cad04ab3e16fa4500877",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 1120,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        }
+      ]
+    },
+    {
+      "id": "yooa_original_native73_novel65",
+      "case": "aesthetic_yooa_bon_voyage_turn_safe_dense73",
+      "title": "YooA · 原人物 / 新镜头",
+      "group": "wild",
+      "method": "H3 原生真实首帧 + mesh 深度 · 未微调",
+      "camera_condition": "目标相机 0→65°，加升降与推拉；动作持续前进",
+      "identity": "原人物 · 只提供真实首帧",
+      "quality_note": "需改进对照：画面较稳定，但脸型和五官逐渐偏离原人物，领口等细节被改写；后段朝向与收尾动作偏离目标。原生输出 768×1344、73 帧；源视频为 1080×1920。",
+      "geometry_note": "点云和 mesh 按实际动态时刻与新相机展示。Mesh 使用珍珠白展示材质；F34–37 背部和裙腿仍有粗糙接缝，F64 胸侧有小离散块，脸手几何较粗。保留真实表面，未填洞或修改几何。",
+      "review_state": "needs_improvement",
+      "original_source_id": "yooa_bon_sbs_full_source",
+      "stage_quality": {
+        "geometry": "candidate",
+        "mesh": "needs_improvement",
+        "generated": "needs_improvement"
+      },
+      "accepted_by_review": false,
+      "reference_image": {
+        "url": "media/30c926f62b854825d51418d1ea1b55f639b5d9ac9de404e57b333891a5de5f8f.png",
+        "label": "实际提供给 H3 的原视频首帧外观参考",
+        "sha256": "30c926f62b854825d51418d1ea1b55f639b5d9ac9de404e57b333891a5de5f8f"
+      },
+      "tracks": [
+        {
+          "label": "原视频人物 · 对齐预览",
+          "kind": "source",
+          "url": "media/9d0659961e02145a452b3b234a84bf48cd3f03a97264e1d78261eaccc91e7313.mp4",
+          "poster": "media/9d0659961e02145a452b3b234a84bf48cd3f03a97264e1d78261eaccc91e7313_native.jpg",
+          "sha256": "9d0659961e02145a452b3b234a84bf48cd3f03a97264e1d78261eaccc91e7313",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "新相机下的 mesh 深度",
+          "kind": "condition",
+          "url": "media/c4f64ec39cb2be3ff0b05dd942350cfe1e2c67b8d9f8224f4607b48daee56c69.mp4",
+          "poster": "media/c4f64ec39cb2be3ff0b05dd942350cfe1e2c67b8d9f8224f4607b48daee56c69_native.jpg",
+          "sha256": "c4f64ec39cb2be3ff0b05dd942350cfe1e2c67b8d9f8224f4607b48daee56c69",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "H3 实际生成 · 原人物",
+          "kind": "generated",
+          "url": "media/97cf8c553da0fbfbb31d39556e353dcf87257ba2deddadc3feb908721978968b.mp4",
+          "poster": "media/97cf8c553da0fbfbb31d39556e353dcf87257ba2deddadc3feb908721978968b_native.jpg",
+          "sha256": "97cf8c553da0fbfbb31d39556e353dcf87257ba2deddadc3feb908721978968b",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "World Tracing 动态点云",
+          "kind": "geometry",
+          "url": "media/2c5bbbd0d1c122f213f4fd709a95fa7cd520e69bd43eb76b08e76cb2ab38f498.mp4",
+          "poster": "media/2c5bbbd0d1c122f213f4fd709a95fa7cd520e69bd43eb76b08e76cb2ab38f498_native.jpg",
+          "sha256": "2c5bbbd0d1c122f213f4fd709a95fa7cd520e69bd43eb76b08e76cb2ab38f498",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 448,
+            "height": 640,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "实际相机轨迹 · 俯视示意",
+          "kind": "camera",
+          "url": "media/f63c5261a4e2c2ecdf779a098eea4d14e64ce7f80223738fd47328a0fbfb76e9.mp4",
+          "poster": "media/f63c5261a4e2c2ecdf779a098eea4d14e64ce7f80223738fd47328a0fbfb76e9_native.jpg",
+          "sha256": "f63c5261a4e2c2ecdf779a098eea4d14e64ce7f80223738fd47328a0fbfb76e9",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 384,
+            "height": 424,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "WT + Omni 动态 mesh sequence",
+          "kind": "mesh",
+          "url": "media/e49c53d03c436a67d0ec21cfa560bef24a42e7b1d2f0d5cee58b4db3573c11bc.mp4",
+          "poster": "media/e49c53d03c436a67d0ec21cfa560bef24a42e7b1d2f0d5cee58b4db3573c11bc_native.jpg",
+          "sha256": "e49c53d03c436a67d0ec21cfa560bef24a42e7b1d2f0d5cee58b4db3573c11bc",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 1120,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        }
+      ]
+    },
+    {
+      "id": "langzi_original_native73_novelminus60",
+      "case": "langzi_salon_core_safe_retimed_dense73",
+      "title": "浪子踢球 · 原人物 / 新镜头",
+      "group": "wild",
+      "method": "H3 原生真实首帧 + mesh 深度 · 未微调",
+      "camera_condition": "目标相机 0→−60°，加升降与推拉；动作持续前进",
+      "identity": "原人物 · 只提供真实首帧",
+      "quality_note": "需改进对照：踢腿节奏和完整身体基本保留，但脸偏软、胸牌丢失，部分手臂动作与收尾朝向偏移。与闪身步是同一原视频不同动作段；0.9222 倍轻微慢动作，未补帧。",
+      "geometry_note": "实际点云与 WT+Omni mesh，采用同一新相机与真实动作时刻。踢腿、落地连续可辨；头帽局部轮廓突出，F66–68 手部融合。保留这些几何限制。此片段和闪身步来自同一个原视频的不同动作段，时间已按统一 73 帧预览。",
+      "review_state": "needs_improvement",
+      "original_source_id": "tiktok_7699071328246140180",
+      "stage_quality": {
+        "geometry": "candidate",
+        "mesh": "candidate",
+        "generated": "needs_improvement"
+      },
+      "accepted_by_review": false,
+      "reference_image": {
+        "url": "media/fbdff5b12b775592fa9f8f2650400c43313567e93b2cda6e275573e6ec8dba69.png",
+        "label": "实际提供给 H3 的原视频首帧外观参考",
+        "sha256": "fbdff5b12b775592fa9f8f2650400c43313567e93b2cda6e275573e6ec8dba69"
+      },
+      "tracks": [
+        {
+          "label": "原视频人物 · 对齐预览",
+          "kind": "source",
+          "url": "media/3825fb4b4e84cef9e1e9ccfbb890cba20c96d44aaf073dbffe6db1ebafab7bc9.mp4",
+          "poster": "media/3825fb4b4e84cef9e1e9ccfbb890cba20c96d44aaf073dbffe6db1ebafab7bc9_native.jpg",
+          "sha256": "3825fb4b4e84cef9e1e9ccfbb890cba20c96d44aaf073dbffe6db1ebafab7bc9",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "新相机下的 mesh 深度",
+          "kind": "condition",
+          "url": "media/3cb362ad4c2404d78de435f2581eed8d35cf0686c5693bf7ee1dd8a79e72540f.mp4",
+          "poster": "media/3cb362ad4c2404d78de435f2581eed8d35cf0686c5693bf7ee1dd8a79e72540f_native.jpg",
+          "sha256": "3cb362ad4c2404d78de435f2581eed8d35cf0686c5693bf7ee1dd8a79e72540f",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "H3 实际生成 · 原人物",
+          "kind": "generated",
+          "url": "media/4df50f26c6e464ef123cacf573427ab394d06b28e8c0757d2e891f2ce016e5db.mp4",
+          "poster": "media/4df50f26c6e464ef123cacf573427ab394d06b28e8c0757d2e891f2ce016e5db_native.jpg",
+          "sha256": "4df50f26c6e464ef123cacf573427ab394d06b28e8c0757d2e891f2ce016e5db",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 1344,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "World Tracing 动态点云",
+          "kind": "geometry",
+          "url": "media/6450ecdb6e35f62764175a11f387a8869a1336766a9adf8b727ce80422ddde41.mp4",
+          "poster": "media/6450ecdb6e35f62764175a11f387a8869a1336766a9adf8b727ce80422ddde41_native.jpg",
+          "sha256": "6450ecdb6e35f62764175a11f387a8869a1336766a9adf8b727ce80422ddde41",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 448,
+            "height": 640,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "实际相机轨迹 · 俯视示意",
+          "kind": "camera",
+          "url": "media/a310f10d59ee5c642898e650402bc391b0b5c5763d621fc2a729792e45e373e4.mp4",
+          "poster": "media/a310f10d59ee5c642898e650402bc391b0b5c5763d621fc2a729792e45e373e4_native.jpg",
+          "sha256": "a310f10d59ee5c642898e650402bc391b0b5c5763d621fc2a729792e45e373e4",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 384,
+            "height": 424,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        },
+        {
+          "label": "WT + Omni 动态 mesh sequence",
+          "kind": "mesh",
+          "url": "media/b02534b7006dee92dc0928f4812a5466c683b74dfd1477fd2bdd36ca1ca52b55.mp4",
+          "poster": "media/b02534b7006dee92dc0928f4812a5466c683b74dfd1477fd2bdd36ca1ca52b55_native.jpg",
+          "sha256": "b02534b7006dee92dc0928f4812a5466c683b74dfd1477fd2bdd36ca1ca52b55",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 1120,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "73",
+            "duration": 3.041667
+          }
+        }
+      ]
+    },
+    {
+      "id": "nayeon_wt_F0_diagnostic",
+      "case": "nayeon",
+      "title": "Nayeon · 原点云深度 / 单帧参考",
+      "group": "diagnostic",
+      "method": "H3 Union2 · 未微调",
+      "camera_condition": "目标相机 0→45°；动作同步前进",
+      "identity": "原人物外观参考",
+      "quality_note": "首／中／末帧已确认脸部身份、上衣图案偏离输入，未入选。输入仅供同时刻动作比较，并非新视角真值；未完成全帧质量审核。",
+      "geometry_note": "",
+      "review_state": "diagnostic",
+      "original_source_id": "",
+      "stage_quality": {},
+      "accepted_by_review": false,
+      "tracks": [
+        {
+          "label": "原视频人物 · 同时刻",
+          "kind": "source",
+          "url": "media/befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713.mp4",
+          "poster": "media/befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713_native.jpg",
+          "sha256": "befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        },
+        {
+          "label": "新相机下的深度条件",
+          "kind": "condition",
+          "url": "media/3dfaafbbe703d9d65c80459d6d6547479d043f47b188daad576fa8b945947cf1.mp4",
+          "poster": "media/3dfaafbbe703d9d65c80459d6d6547479d043f47b188daad576fa8b945947cf1_native.jpg",
+          "sha256": "3dfaafbbe703d9d65c80459d6d6547479d043f47b188daad576fa8b945947cf1",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        },
+        {
+          "label": "H3 实际生成",
+          "kind": "generated",
+          "url": "media/16bda5d65adad61eced32914482a63934452c817a8890301f7269d42c7acc177.mp4",
+          "poster": "media/16bda5d65adad61eced32914482a63934452c817a8890301f7269d42c7acc177_native.jpg",
+          "sha256": "16bda5d65adad61eced32914482a63934452c817a8890301f7269d42c7acc177",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "nayeon_wt_window01_diagnostic",
+      "case": "nayeon",
+      "title": "Nayeon · 原点云深度 / 首帧参考覆盖两帧",
+      "group": "diagnostic",
+      "method": "H3 Union2 · 未微调",
+      "camera_condition": "目标相机 0→45°；动作同步前进",
+      "identity": "原人物外观参考",
+      "quality_note": "首／中／末帧中人脸仍明显偏离原人物，上衣图案错误，未入选。与点云单帧参考对照使用相同文本、初始噪声和源视频时刻；未完成全帧质量审核。",
+      "geometry_note": "",
+      "review_state": "diagnostic",
+      "original_source_id": "",
+      "stage_quality": {},
+      "accepted_by_review": false,
+      "tracks": [
+        {
+          "label": "原视频人物 · 同时刻",
+          "kind": "source",
+          "url": "media/befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713.mp4",
+          "poster": "media/befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713_native.jpg",
+          "sha256": "befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        },
+        {
+          "label": "新相机下的深度条件",
+          "kind": "condition",
+          "url": "media/3dfaafbbe703d9d65c80459d6d6547479d043f47b188daad576fa8b945947cf1.mp4",
+          "poster": "media/3dfaafbbe703d9d65c80459d6d6547479d043f47b188daad576fa8b945947cf1_native.jpg",
+          "sha256": "3dfaafbbe703d9d65c80459d6d6547479d043f47b188daad576fa8b945947cf1",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        },
+        {
+          "label": "H3 实际生成",
+          "kind": "generated",
+          "url": "media/7b81ddc0c65a22406ad2ded847777d410c90ac43d175e7cc83873803827964f3.mp4",
+          "poster": "media/7b81ddc0c65a22406ad2ded847777d410c90ac43d175e7cc83873803827964f3_native.jpg",
+          "sha256": "7b81ddc0c65a22406ad2ded847777d410c90ac43d175e7cc83873803827964f3",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "nayeon_omni_window01_diagnostic",
+      "case": "nayeon",
+      "title": "Nayeon · Omni mesh 深度 / 首帧参考覆盖两帧",
+      "group": "diagnostic",
+      "method": "H3 Union2 · 未微调",
+      "camera_condition": "目标相机 0→45°；动作同步前进",
+      "identity": "原人物外观参考",
+      "quality_note": "首／中／末帧中人脸仍明显偏离原人物，上衣图案错误，未入选。与点云单帧参考对照使用相同文本、初始噪声和源视频时刻；未完成全帧质量审核。",
+      "geometry_note": "",
+      "review_state": "diagnostic",
+      "original_source_id": "",
+      "stage_quality": {},
+      "accepted_by_review": false,
+      "tracks": [
+        {
+          "label": "原视频人物 · 同时刻",
+          "kind": "source",
+          "url": "media/befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713.mp4",
+          "poster": "media/befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713_native.jpg",
+          "sha256": "befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        },
+        {
+          "label": "新相机下的深度条件",
+          "kind": "condition",
+          "url": "media/d89df4d55e22c6a774085fd5d1ad26e507880f7dd88b945aa177a21747149f86.mp4",
+          "poster": "media/d89df4d55e22c6a774085fd5d1ad26e507880f7dd88b945aa177a21747149f86_native.jpg",
+          "sha256": "d89df4d55e22c6a774085fd5d1ad26e507880f7dd88b945aa177a21747149f86",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        },
+        {
+          "label": "H3 实际生成",
+          "kind": "generated",
+          "url": "media/94abfbf47809f8906036733bb3e28b2a53df867563eda43d185a946e15220655.mp4",
+          "poster": "media/94abfbf47809f8906036733bb3e28b2a53df867563eda43d185a946e15220655_native.jpg",
+          "sha256": "94abfbf47809f8906036733bb3e28b2a53df867563eda43d185a946e15220655",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "nayeon_window04_observed_functional",
+      "case": "nayeon",
+      "title": "Nayeon · 原人物参考覆盖首五帧",
+      "group": "diagnostic",
+      "method": "H3 Union2 · 未微调",
+      "camera_condition": "目标相机 0→45°；动作同步前进",
+      "identity": "原人物参考",
+      "quality_note": "首／中／末帧仍未保持参考脸与衣服剪裁，未入选。此 A/B 对照共享中性文本、深度与噪声；只更换参考 RGB，颜色会随参考改变。参考图在前五帧重复，不能视为完整动作或身份保持成功；与旧单帧对照的文本不同。",
+      "geometry_note": "",
+      "review_state": "diagnostic",
+      "original_source_id": "",
+      "stage_quality": {},
+      "accepted_by_review": false,
+      "reference_image": {
+        "url": "media/13ef94a44c4c6a1f4ff6fd4cd34c77e5aaad73c844a055e54a5eea809fc51d7a.png",
+        "label": "原视频第 0 帧；重复作为前五帧的外观条件",
+        "sha256": "13ef94a44c4c6a1f4ff6fd4cd34c77e5aaad73c844a055e54a5eea809fc51d7a"
+      },
+      "tracks": [
+        {
+          "label": "原视频人物 · 同时刻",
+          "kind": "source",
+          "url": "media/befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713.mp4",
+          "poster": "media/befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713_native.jpg",
+          "sha256": "befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        },
+        {
+          "label": "新相机下的深度条件",
+          "kind": "condition",
+          "url": "media/3dfaafbbe703d9d65c80459d6d6547479d043f47b188daad576fa8b945947cf1.mp4",
+          "poster": "media/3dfaafbbe703d9d65c80459d6d6547479d043f47b188daad576fa8b945947cf1_native.jpg",
+          "sha256": "3dfaafbbe703d9d65c80459d6d6547479d043f47b188daad576fa8b945947cf1",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        },
+        {
+          "label": "H3 实际生成",
+          "kind": "generated",
+          "url": "media/77995bb99f86b6fa6acb4494fa1171e3ee988231804684272a23109ef18b06d5.mp4",
+          "poster": "media/77995bb99f86b6fa6acb4494fa1171e3ee988231804684272a23109ef18b06d5_native.jpg",
+          "sha256": "77995bb99f86b6fa6acb4494fa1171e3ee988231804684272a23109ef18b06d5",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "nayeon_window04_authored_functional",
+      "case": "nayeon",
+      "title": "Nayeon · 紫色外观参考覆盖首五帧",
+      "group": "diagnostic",
+      "method": "H3 Union2 · 未微调",
+      "camera_condition": "目标相机 0→45°；动作同步前进",
+      "identity": "紫色外观参考 · 功能诊断",
+      "quality_note": "首／中／末帧仍未保持参考脸与衣服剪裁，未入选。此 A/B 对照共享中性文本、深度与噪声；只更换参考 RGB，颜色会随参考改变。参考图在前五帧重复，不能视为完整动作或身份保持成功；与旧单帧对照的文本不同。",
+      "geometry_note": "",
+      "review_state": "diagnostic",
+      "original_source_id": "",
+      "stage_quality": {},
+      "accepted_by_review": false,
+      "reference_image": {
+        "url": "media/067b36791997bb17a1300ea2c17b32c9b41ed06c68269d8e88a69eb135e4d1a0.png",
+        "label": "新生成的外观参考图；同姿态近似注册，非视频生成结果",
+        "sha256": "067b36791997bb17a1300ea2c17b32c9b41ed06c68269d8e88a69eb135e4d1a0"
+      },
+      "tracks": [
+        {
+          "label": "原视频人物 · 同时刻",
+          "kind": "source",
+          "url": "media/befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713.mp4",
+          "poster": "media/befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713_native.jpg",
+          "sha256": "befeebce5647c5fc5560defb5eb8684f47ad2735c4ef7d2d6ed27ee1275e0713",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        },
+        {
+          "label": "新相机下的深度条件",
+          "kind": "condition",
+          "url": "media/3dfaafbbe703d9d65c80459d6d6547479d043f47b188daad576fa8b945947cf1.mp4",
+          "poster": "media/3dfaafbbe703d9d65c80459d6d6547479d043f47b188daad576fa8b945947cf1_native.jpg",
+          "sha256": "3dfaafbbe703d9d65c80459d6d6547479d043f47b188daad576fa8b945947cf1",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        },
+        {
+          "label": "H3 实际生成",
+          "kind": "generated",
+          "url": "media/3f59c3966f9729ce22ec0b6b58bbe6d3e2497ae9cb81e056c16a20ef5eba0343.mp4",
+          "poster": "media/3f59c3966f9729ce22ec0b6b58bbe6d3e2497ae9cb81e056c16a20ef5eba0343_native.jpg",
+          "sha256": "3f59c3966f9729ce22ec0b6b58bbe6d3e2497ae9cb81e056c16a20ef5eba0343",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "nayeon_omni56_sdedit_low",
+      "case": "nayeon",
+      "title": "Nayeon · SDEdit 二次生成 / 低噪声",
+      "group": "diagnostic",
+      "method": "H3 Union2 · 实际生成视频加噪后重生成",
+      "camera_condition": "目标相机 0→45°；动作同步前进",
+      "identity": "原人物参考；未恢复原身份",
+      "quality_note": "四路合计 224 个实际帧已独立审核。当前底片上没有一致提升：低噪声基本保留原错误，中噪声在 F20/F36/F43–44 等帧更软且五官变形，手部问题仍在。编解码对照只经过 VAE，不做加噪生成；此结论仅针对这条视频和两档参数。",
+      "geometry_note": "",
+      "review_state": "diagnostic",
+      "original_source_id": "",
+      "stage_quality": {},
+      "accepted_by_review": false,
+      "tracks": [
+        {
+          "label": "二次处理前 · 实际生成",
+          "kind": "source",
+          "url": "media/94abfbf47809f8906036733bb3e28b2a53df867563eda43d185a946e15220655.mp4",
+          "poster": "media/94abfbf47809f8906036733bb3e28b2a53df867563eda43d185a946e15220655_native.jpg",
+          "sha256": "94abfbf47809f8906036733bb3e28b2a53df867563eda43d185a946e15220655",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        },
+        {
+          "label": "仅重新编解码 · 对照",
+          "kind": "codec",
+          "url": "media/515654073a3fd41f2f23ba8aa5d2c24893d54c1f9c71cce382b9a1e9343b100c.mp4",
+          "poster": "media/515654073a3fd41f2f23ba8aa5d2c24893d54c1f9c71cce382b9a1e9343b100c_native.jpg",
+          "sha256": "515654073a3fd41f2f23ba8aa5d2c24893d54c1f9c71cce382b9a1e9343b100c",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        },
+        {
+          "label": "SDEdit · 低噪声",
+          "kind": "generated",
+          "url": "media/ee1d843d7bdc2ce2d7f4e4bd3881c0e48ae6a7e8eb91af07286b4a5e4582dd9f.mp4",
+          "poster": "media/ee1d843d7bdc2ce2d7f4e4bd3881c0e48ae6a7e8eb91af07286b4a5e4582dd9f_native.jpg",
+          "sha256": "ee1d843d7bdc2ce2d7f4e4bd3881c0e48ae6a7e8eb91af07286b4a5e4582dd9f",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "nayeon_omni56_sdedit_medium",
+      "case": "nayeon",
+      "title": "Nayeon · SDEdit 二次生成 / 中噪声",
+      "group": "diagnostic",
+      "method": "H3 Union2 · 实际生成视频加噪后重生成",
+      "camera_condition": "目标相机 0→45°；动作同步前进",
+      "identity": "原人物参考；未恢复原身份",
+      "quality_note": "四路合计 224 个实际帧已独立审核。当前底片上没有一致提升：低噪声基本保留原错误，中噪声在 F20/F36/F43–44 等帧更软且五官变形，手部问题仍在。编解码对照只经过 VAE，不做加噪生成；此结论仅针对这条视频和两档参数。",
+      "geometry_note": "",
+      "review_state": "diagnostic",
+      "original_source_id": "",
+      "stage_quality": {},
+      "accepted_by_review": false,
+      "tracks": [
+        {
+          "label": "二次处理前 · 实际生成",
+          "kind": "source",
+          "url": "media/94abfbf47809f8906036733bb3e28b2a53df867563eda43d185a946e15220655.mp4",
+          "poster": "media/94abfbf47809f8906036733bb3e28b2a53df867563eda43d185a946e15220655_native.jpg",
+          "sha256": "94abfbf47809f8906036733bb3e28b2a53df867563eda43d185a946e15220655",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        },
+        {
+          "label": "仅重新编解码 · 对照",
+          "kind": "codec",
+          "url": "media/515654073a3fd41f2f23ba8aa5d2c24893d54c1f9c71cce382b9a1e9343b100c.mp4",
+          "poster": "media/515654073a3fd41f2f23ba8aa5d2c24893d54c1f9c71cce382b9a1e9343b100c_native.jpg",
+          "sha256": "515654073a3fd41f2f23ba8aa5d2c24893d54c1f9c71cce382b9a1e9343b100c",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        },
+        {
+          "label": "SDEdit · 中噪声",
+          "kind": "generated",
+          "url": "media/d2991e9b85fd309650e64a7b56a86c1849e8f377df9d314b83d52d1785d325aa.mp4",
+          "poster": "media/d2991e9b85fd309650e64a7b56a86c1849e8f377df9d314b83d52d1785d325aa_native.jpg",
+          "sha256": "d2991e9b85fd309650e64a7b56a86c1849e8f377df9d314b83d52d1785d325aa",
+          "metadata": {
+            "codec_name": "h264",
+            "width": 1024,
+            "height": 1024,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "56",
+            "duration": 2.333333
+          }
+        }
+      ]
+    }
+  ]
+}
