@@ -378,6 +378,27 @@ hr { display: none; }
 }
 .hero .links .link-menu-panel .lm-row:hover svg.ext { color: var(--fg); }
 
+/* Dec 2026: "New" badge on the v2 rows, and a "Previous" group for the
+ * superseded object / dynamic checkpoints (kept listed, visually quieter). */
+.hero .links .link-menu-panel .lm-row .lm-badge {
+  display: inline-block; margin-left: 7px; padding: 2px 6px 1px;
+  vertical-align: 1px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+  line-height: 1.3; color: #9a3412;
+  background: rgba(154, 52, 18, 0.08);
+  border-radius: var(--radius-pill);
+}
+.hero .links .link-menu-panel .lm-group {
+  margin: 4px 12px 0; padding: 10px 0 2px;
+  border-top: 1px solid var(--border);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--grey-dim);
+}
+.hero .links .link-menu-panel .lm-row.lm-prev .lm-label { font-weight: 500; color: var(--grey-200); }
+.hero .links .link-menu-panel .lm-row.lm-prev .lm-sub { color: var(--grey-dim); }
+
 @media (max-width: 540px) {
   /* On narrow screens, anchor the panel to the trigger's left edge so
    * it doesn't slide off-screen on the right when "Model" is the last
@@ -391,6 +412,25 @@ hr { display: none; }
   .hero .links .link-menu:focus-within .link-menu-panel,
   .hero .links .link-menu-trigger[aria-expanded="true"] + .link-menu-panel {
     transform: translate(0, 0);
+  }
+}
+
+/* Dec 2026: on phones the Model pill sits mid-row, so a panel anchored to
+ * the trigger ran off the right edge (worse with five rows).  Below 540px
+ * anchor the panel to the whole pill bar instead: centered under it and
+ * capped to the viewport width. */
+@media (max-width: 540px) {
+  .hero .links { position: relative; }
+  .hero .links .link-menu { position: static; }
+  .hero .links .link-menu-panel {
+    left: 50%; right: auto;
+    width: min(calc(100vw - 32px), 340px); min-width: 0;
+    transform: translate(-50%, -4px);
+  }
+  .hero .links .link-menu:hover .link-menu-panel,
+  .hero .links .link-menu:focus-within .link-menu-panel,
+  .hero .links .link-menu-trigger[aria-expanded="true"] + .link-menu-panel {
+    transform: translate(-50%, 0);
   }
 }
 
@@ -423,6 +463,194 @@ hr { display: none; }
   width: 100%;
   height: auto;
   background: #f7f6f3;
+}
+
+/* ===== What's new (Dec 2026) =====
+ * Compact update card between the hero title block and the first section
+ * (it replaced the standalone hero summary video, which is now slide 2 of
+ * the card's carousel).  Media column on the left: a two-slide carousel
+ * (new film / original demo) with a small label + arrows + dots bar under
+ * it; a short changelog on the right; one column below 820px.  Neither
+ * video autoplays (both have sound). */
+.whats-new {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px 36px;
+}
+@media (min-width: 1024px) { .whats-new { padding: 8px 32px 64px; } }
+.wn-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 18px 44px -30px rgba(0, 0, 0, 0.22);
+}
+.wn-media-col { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.wn-carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0d0f12;
+  aspect-ratio: 16 / 9;
+  outline: none;
+  touch-action: pan-y;
+}
+.wn-carousel:focus-visible { box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--fg); }
+.wn-track {
+  display: flex;
+  height: 100%;
+  transition: transform .55s var(--ease-out-quint);
+}
+@media (prefers-reduced-motion: reduce) { .wn-track { transition: none; } }
+.wn-slide { flex: 0 0 100%; height: 100%; margin: 0; background: #0d0f12; }
+.wn-slide.wn-slide-light { background: #f7f6f3; }
+.wn-slide video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: inherit;
+}
+.wn-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0 2px 0 4px;
+}
+.wn-nav-label {
+  display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 10px; row-gap: 2px;
+  min-width: 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+  line-height: 1.3; color: var(--fg);
+}
+.wn-nav-idx { color: var(--grey-dim); letter-spacing: 0.08em; }
+.wn-nav-ctrls { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.wn-arrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; padding: 0;
+  background: #ffffff; color: var(--fg);
+  border: 1px solid var(--border); border-radius: 50%;
+  cursor: pointer;
+  transition:
+    border-color .25s var(--ease-out-quint),
+    transform .25s var(--ease-out-quint),
+    box-shadow .25s var(--ease-out-quint);
+}
+.wn-arrow:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.22);
+  transform: translateY(-1px);
+}
+.wn-arrow:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.wn-arrow svg { width: 15px; height: 15px; }
+.wn-dots { display: inline-flex; align-items: center; gap: 6px; padding: 0 4px; }
+.wn-dot-btn {
+  position: relative;
+  width: 7px; height: 7px; padding: 0;
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: width .3s var(--ease-out-quint), background-color .2s ease;
+}
+.wn-dot-btn::after { content: ''; position: absolute; inset: -9px -4px; }
+.wn-dot-btn[aria-current="true"] { width: 20px; background: var(--fg); }
+.wn-dot-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.wn-body { min-width: 0; padding: 6px 14px 6px 0; text-align: left; }
+.wn-eyebrow {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 12px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+  line-height: 1; color: var(--grey-100);
+}
+.wn-eyebrow .wn-dot {
+  width: 6px; height: 6px; border-radius: 50%; flex: none;
+  background: #9a3412; box-shadow: 0 0 0 3px rgba(154, 52, 18, 0.12);
+}
+.wn-eyebrow .wn-sep { color: var(--grey-dim); letter-spacing: 0; }
+.wn-eyebrow .wn-date { color: #9a3412; }
+.wn-title {
+  margin: 0 0 14px;
+  font-family: 'Gilda Display', 'Roobert', Georgia, serif;
+  font-size: clamp(1.35rem, 1.9vw, 1.6rem);
+  font-weight: 400; line-height: 1.2; letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.wn-list {
+  list-style: none; margin: 0 0 18px; padding: 0;
+  display: flex; flex-direction: column; gap: 9px;
+}
+.wn-list li {
+  position: relative; padding-left: 16px;
+  font-size: 14px; line-height: 1.5; color: var(--grey-200);
+}
+.wn-list li::before {
+  content: ''; position: absolute; left: 2px; top: 0.62em;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--grey-dim);
+}
+.wn-list strong { font-weight: 500; color: var(--fg); }
+.wn-list .wn-nb { white-space: nowrap; }
+/* Upcoming item: hollow accent bullet + a small "Coming soon" tag in the
+ * same accent style as the Spotlight line and the Model menu's "New" badge. */
+.wn-list li.wn-soon::before { background: transparent; border: 1px solid #9a3412; width: 4px; height: 4px; }
+.wn-list .wn-tag {
+  display: inline-block; margin-left: 7px; padding: 2px 6px 1px;
+  vertical-align: 1px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+  line-height: 1.3; color: #9a3412; white-space: nowrap;
+  background: rgba(154, 52, 18, 0.08);
+  border-radius: var(--radius-pill);
+}
+.wn-list code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84em; white-space: nowrap;
+  padding: 1px 5px; border-radius: 5px;
+  background: #f5f4f0; border: 1px solid var(--border); color: var(--grey-300);
+}
+.wn-list a {
+  color: var(--fg);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-strong);
+  transition: border-color .15s ease;
+}
+.wn-list a:hover { opacity: 1; border-bottom-color: var(--fg); }
+.wn-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px;
+  background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-pill);
+  color: var(--fg); font-size: 13.5px; font-weight: 500; letter-spacing: -0.005em; line-height: 1;
+  transition:
+    border-color .25s var(--ease-out-quint),
+    transform .25s var(--ease-out-quint),
+    box-shadow .25s var(--ease-out-quint);
+}
+.wn-cta:hover {
+  opacity: 1;
+  border-color: var(--border-strong);
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.16);
+  transform: translateY(-1px);
+}
+.wn-cta svg { width: 13px; height: 13px; }
+.wn-cta svg.brand { width: 15px; height: 15px; }
+@media (max-width: 820px) {
+  .wn-card { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 10px; border-radius: 16px; }
+  .wn-body { padding: 2px 6px 8px; }
+}
+@media (max-width: 720px) { .whats-new { padding: 0 16px 28px; } }
+@media (max-width: 480px) {
+  .wn-nav-label { font-size: 10px; letter-spacing: 0.06em; }
+  .wn-nav-idx { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wn-card {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+    animation: videoReveal 1.0s var(--ease-out-quint) 0.7s both;
+  }
 }
 
 /* ===== Teaser image ===== */
